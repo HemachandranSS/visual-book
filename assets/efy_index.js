@@ -1,4 +1,5 @@
-const electronicsForYou = [    "https://hemachandranss.github.io/books30/books/visual-books/EFYNov2026.pdf",
+const electronicsForYou = [    "https://hemachandranss.github.io/books32/books/visual-books/EFYDec2026",
+    "https://hemachandranss.github.io/books30/books/visual-books/EFYNov2026.pdf",
     "https://hemachandranss.github.io/books17/books/visual-books/EFYOct2026.pdf",
     "https://hemachandranss.github.io/books10/books/visual-books/EFYSep2026.pdf",
     "https://hemachandranss.github.io/books10/books/visual-books/EFYAug2026.pdf",

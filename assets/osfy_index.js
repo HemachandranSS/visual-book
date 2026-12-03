@@ -216,7 +216,16 @@ const books30Files = [
   "OSFYNov2026.pdf"
 ];
 
+const books32Files = [
+  "OSFYDec2026.pdf"
+];
+
 const osfyBooks = [
+  ...books32Files.map(
+    (fileName) =>
+      `https://hemachandranss.github.io/books32/books/visual-books/${fileName}`
+  ),
+
   ...books5Files.map(
     (fileName) =>
       `https://hemachandranss.github.io/books5/books/osfy/${fileName}`
