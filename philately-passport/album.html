@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Album</title>
+    <link rel="stylesheet" href="../assets/index.css">
+    <style>
+        .album-stage {
+            margin-top: 16px;
+            text-align: center;
+        }
+
+        .album-stage img {
+            max-width: 100%;
+            max-height: 78vh;
+            border-radius: 12px;
+            border: 1px solid var(--panel-border);
+        }
+
+        .album-nav {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+            margin: 16px 0;
+        }
+
+        .album-nav button {
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: 1px solid var(--panel-border);
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .album-nav button:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="shell">
+        <p id="backLink"></p>
+        <h1 id="title">Photo album</h1>
+        <p id="hint" class="section-note"></p>
+        <div class="album-nav">
+            <button type="button" id="prevBtn" disabled>← Previous</button>
+            <span id="pageInfo">—</span>
+            <button type="button" id="nextBtn" disabled>Next →</button>
+        </div>
+        <div class="album-stage" id="stage"></div>
+    </main>
+    <script>
+        const folder = new URLSearchParams(location.search).get("folder") || "";
+        let page = 1;
+        let maxPage = 0;
+        let albumExt = ".jpeg";
+        let cacheBust = "";
+
+        document.getElementById("title").textContent = folder.split("/").pop() || "Album";
+        document.getElementById("backLink").innerHTML = '<a href="javascript:history.back()">← Back</a>';
+        document.getElementById("hint").textContent = folder
+            ? "Looking for " + folder + "/N.jpg (or .jpeg / .png). For PDF scans use dual PDF viewer."
+            : "Pass ?folder=philately-passport/assets/media/.../photos";
+
+        function pageUrl(n, ext) {
+            let u = new URL(folder + "/" + n + ext, location.origin + "/").toString();
+            if (cacheBust) u += (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + encodeURIComponent(cacheBust);
+            return u;
+        }
+
+        async function loadManifest() {
+            try {
+                const r = await fetch(
+                    new URL(folder + "/manifest.json", location.origin + "/").toString(),
+                    { cache: "no-store" }
+                );
+                if (!r.ok) return null;
+                const m = await r.json();
+                if (m.ext) albumExt = m.ext;
+                if (m.revision) cacheBust = String(m.revision);
+                if (typeof m.count === "number" && m.count > 0) return m.count;
+            } catch (_) { /* ignore */ }
+            return null;
+        }
+
+        async function probeMax() {
+            const exts = [albumExt, ".jpeg", ".jpg", ".png", ".webp"];
+            const seen = [];
+            exts.forEach(function (e) {
+                if (seen.indexOf(e) === -1) seen.push(e);
+            });
+            const extsOrdered = seen;
+            let n = 1;
+            let lastOk = 0;
+            while (n <= 500) {
+                let ok = false;
+                for (const ext of extsOrdered) {
+                    try {
+                        const r = await fetch(pageUrl(n, ext), { method: "HEAD" });
+                        if (r.ok) {
+                            ok = true;
+                            break;
+                        }
+                    } catch (_) { /* ignore */ }
+                }
+                if (!ok) break;
+                lastOk = n;
+                n += 1;
+            }
+            return lastOk;
+        }
+
+        async function urlForPage(n) {
+            const exts = [albumExt, ".jpeg", ".jpg", ".png", ".webp"];
+            const seen = [];
+            exts.forEach(function (e) {
+                if (seen.indexOf(e) === -1) seen.push(e);
+            });
+            for (const ext of seen) {
+                const u = pageUrl(n, ext);
+                try {
+                    const r = await fetch(u, { method: "HEAD" });
+                    if (r.ok) return u;
+                } catch (_) { /* ignore */ }
+            }
+            return null;
+        }
+
+        async function showPage() {
+            const stage = document.getElementById("stage");
+            const u = await urlForPage(page);
+            if (!u) {
+                stage.innerHTML = "<p style='color:var(--muted)'>No image for page " + page + ".</p>";
+            } else {
+                stage.innerHTML = '<img src="' + u + '" alt="Page ' + page + '">';
+            }
+            document.getElementById("pageInfo").textContent = maxPage ? "Photo " + page + " / " + maxPage : "Photo " + page;
+            document.getElementById("prevBtn").disabled = page <= 1;
+            document.getElementById("nextBtn").disabled = maxPage ? page >= maxPage : false;
+        }
+
+        document.getElementById("prevBtn").addEventListener("click", function () {
+            if (page > 1) {
+                page -= 1;
+                showPage();
+            }
+        });
+        document.getElementById("nextBtn").addEventListener("click", function () {
+            if (!maxPage || page < maxPage) {
+                page += 1;
+                showPage();
+            }
+        });
+
+        if (folder) {
+            loadManifest().then(function (fromManifest) {
+                if (fromManifest) {
+                    maxPage = fromManifest;
+                    return maxPage;
+                }
+                return probeMax();
+            }).then(function (m) {
+                maxPage = m;
+                if (!maxPage) {
+                    document.getElementById("hint").innerHTML +=
+                        ' · No images yet. Also try <a href="dual_pdf_viewer.html?book=' +
+                        encodeURIComponent(folder + "-pdf") + '">PDF album</a> or upload <code>1.jpg</code>, <code>2.jpg</code>…';
+                }
+                showPage();
+            });
+        }
+    </script>
+</body>
+
+</html>

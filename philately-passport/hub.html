@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TN Philately Passport — Family Album</title>
+    <link rel="stylesheet" href="../assets/index.css">
+    <link rel="stylesheet" href="../assets/login.css" />
+    <script src="../assets/login.js"></script>
+    <style>
+        :root {
+            --passport-blue: #0c1f4a;
+            --passport-gold: #c9a227;
+        }
+
+        .hero-passport {
+            background: linear-gradient(135deg, var(--passport-blue), #1a3a7a 55%, #0c1f4a);
+            border: 1px solid rgba(201, 162, 39, 0.35);
+            border-radius: 22px;
+            padding: 28px 24px;
+            margin-bottom: 24px;
+        }
+
+        .hero-passport h1 {
+            margin: 0 0 8px;
+            font-size: 1.85rem;
+            color: #f5e6b8;
+        }
+
+        .hero-passport p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.78);
+            max-width: 40rem;
+            line-height: 1.55;
+        }
+
+        .family-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .family-chip {
+            border: 1px solid var(--panel-border);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            border-radius: 999px;
+            padding: 10px 16px;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .family-chip.is-on {
+            border-color: var(--passport-gold);
+            background: rgba(201, 162, 39, 0.18);
+        }
+
+        .stats-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            flex: 1;
+            min-width: 140px;
+            padding: 16px 18px;
+            border-radius: 16px;
+            border: 1px solid var(--panel-border);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 1.6rem;
+            color: var(--passport-gold);
+        }
+
+        .stat-card span {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+            align-items: center;
+        }
+
+        #search {
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--panel-border);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text);
+            flex: 1;
+            min-width: 200px;
+        }
+
+        #search::placeholder {
+            color: var(--muted);
+        }
+
+        .filter-label {
+            width: 100%;
+            margin: 4px 0 6px;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        .region-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .region-chip {
+            border: 1px solid var(--panel-border);
+            background: #0c1424;
+            color: #e8eef7;
+            border-radius: 999px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-size: 0.88rem;
+        }
+
+        .region-chip.is-on {
+            border-color: var(--passport-gold);
+            background: rgba(201, 162, 39, 0.22);
+            color: #fff8e7;
+        }
+
+        .dest-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .dest-card {
+            padding: 16px 18px;
+            border-radius: 16px;
+            border: 1px solid var(--panel-border);
+            background: rgba(255, 255, 255, 0.05);
+            text-decoration: none;
+            color: inherit;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+
+        .dest-card:hover {
+            border-color: rgba(201, 162, 39, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .dest-card.stamped {
+            border-color: rgba(72, 187, 120, 0.45);
+        }
+
+        .dest-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: rgba(201, 162, 39, 0.15);
+            color: var(--passport-gold);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+
+        .dest-name {
+            margin: 10px 0 6px;
+            font-size: 1.15rem;
+            line-height: 1.25;
+        }
+
+        .dest-place {
+            margin: 0 0 8px;
+            color: #c8d4e8;
+            font-size: 0.92rem;
+            line-height: 1.45;
+        }
+
+        .dest-place strong {
+            color: #f0f4fa;
+            font-weight: 600;
+        }
+
+        .dest-meta {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .dest-stamps {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 1rem;
+        }
+
+        .dest-stamps small {
+            display: block;
+            color: var(--muted);
+            font-size: 0.72rem;
+            margin-bottom: 4px;
+        }
+
+        .hub-back a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        .philately-sync {
+            margin-bottom: 20px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--panel-border);
+            background: rgba(201, 162, 39, 0.08);
+            font-size: 0.9rem;
+        }
+
+        .philately-sync-msg {
+            margin: 0 0 10px;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        .philately-sync-btn {
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1px solid #c9a227;
+            background: rgba(201, 162, 39, 0.2);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="shell">
+        <p class="hub-back"><a href="../index.html">← Master Hub</a></p>
+
+        <section class="hero-passport">
+            <h1>Tamil Nadu Philately Passport</h1>
+            <p>Official ₹650 booklet — 58 PPCs in Chennai City, Central, Western, and Southern regions. Family albums, trip videos, and stamp progress for you, your wife, and your child.</p>
+        </section>
+
+        <div class="family-bar" id="familyBar" role="tablist" aria-label="Family member"></div>
+
+        <div class="stats-row" id="statsRow"></div>
+
+        <div class="philately-sync" id="philatelySyncBar"></div>
+
+        <div class="toolbar">
+            <input type="search" id="search" placeholder="Search place, post office, region…" autocomplete="off">
+        </div>
+        <p class="filter-label">Region</p>
+        <div class="region-bar" id="regionBar" role="group" aria-label="Filter by region"></div>
+
+        <section class="dest-grid" id="destGrid"></section>
+
+        <p style="margin-top:24px;color:var(--muted);font-size:0.9rem;">
+            Media: <code>philately-passport/assets/media/family/{me|wife|child|family}/NN-slug/</code>.
+            Raw imports: <code>philately-passport/assets/imports/</code>. See <code>philately-passport/docs/media.md</code>.
+        </p>
+    </main>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        let activeWho = "family";
+        let activeRegion = "";
+
+        function renderFamilyBar() {
+            const bar = document.getElementById("familyBar");
+            bar.innerHTML = PHILATELY_FAMILY.map(function (m) {
+                return '<button type="button" class="family-chip' + (m.id === activeWho ? " is-on" : "") +
+                    '" data-who="' + m.id + '" role="tab">' + m.emoji + " " + m.label + "</button>";
+            }).join("");
+            bar.querySelectorAll(".family-chip").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    activeWho = btn.dataset.who;
+                    renderFamilyBar();
+                    renderStats();
+                    renderGrid();
+                });
+            });
+        }
+
+        function renderStats() {
+            const total = PHILATELY_DESTINATIONS.length;
+            const stamped = philatelyStampedCount(activeWho);
+            const member = PHILATELY_FAMILY.find(function (m) { return m.id === activeWho; });
+            document.getElementById("statsRow").innerHTML =
+                '<div class="stat-card"><strong>' + stamped + " / " + total + '</strong><span>Pictorial cancellations (' + member.label + ')</span></div>' +
+                '<div class="stat-card"><strong>' + Math.round((stamped / total) * 100) + '%</strong><span>Passport filled</span></div>';
+        }
+
+        function stampDots(destId) {
+            return PHILATELY_FAMILY.map(function (m) {
+                const v = philatelyGetVisit(m.id, destId);
+                return v && v.stamped ? m.emoji : "○";
+            }).join(" ");
+        }
+
+        function regions() {
+            return PHILATELY_PASSPORT_REGIONS.filter(function (r) {
+                return PHILATELY_DESTINATIONS.some(function (d) { return d.region === r; });
+            });
+        }
+
+        function renderRegionBar() {
+            const bar = document.getElementById("regionBar");
+            const items = [{ id: "", label: "All regions" }].concat(
+                regions().map(function (r) { return { id: r, label: r }; })
+            );
+            bar.innerHTML = items.map(function (item) {
+                const on = item.id === activeRegion ? " is-on" : "";
+                return '<button type="button" class="region-chip' + on + '" data-region="' + item.id + '">' + item.label + "</button>";
+            }).join("");
+            bar.querySelectorAll(".region-chip").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    activeRegion = btn.dataset.region || "";
+                    renderRegionBar();
+                    renderGrid();
+                });
+            });
+        }
+
+        function escapeHtml(s) {
+            return String(s)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function renderGrid() {
+            const q = document.getElementById("search").value.trim().toLowerCase();
+            const grid = document.getElementById("destGrid");
+            const list = PHILATELY_DESTINATIONS.filter(function (d) {
+                if (activeRegion && d.region !== activeRegion) return false;
+                if (!q) return true;
+                const blob = (d.name + " " + (d.place || "") + " " + (d.district || "") + " " + d.region + " " + d.category + " " + d.slug).toLowerCase();
+                return blob.indexOf(q) !== -1;
+            });
+            grid.innerHTML = list.map(function (d) {
+                const v = philatelyGetVisit(activeWho, d.id);
+                const stamped = v && v.stamped;
+                const href = "destination.html?id=" + d.id + "&who=" + encodeURIComponent(activeWho);
+                return '<a class="dest-card' + (stamped ? " stamped" : "") + '" href="' + href + '">' +
+                    '<span class="dest-badge">PASSPORT #' + d.id + "</span>" +
+                    '<h2 class="dest-name">' + escapeHtml(d.name) + "</h2>" +
+                    '<p class="dest-place">📍 PPC at <strong>' + escapeHtml(d.place || d.name) + "</strong></p>" +
+                    '<p class="dest-meta">' + escapeHtml(d.district || "") + " · " + escapeHtml(d.region) +
+                    (d.page ? " · booklet p." + d.page : "") + " · " + escapeHtml(d.category) + "</p>" +
+                    '<div class="dest-stamps"><small>🧑 me · 👩 wife · 🧒 child · 👨‍👩‍👧 family</small>' + stampDots(d.id) + "</div>" +
+                    "</a>";
+            }).join("");
+        }
+
+        document.getElementById("search").addEventListener("input", renderGrid);
+
+        philatelyInitProgress().then(function () {
+            renderFamilyBar();
+            renderRegionBar();
+            renderStats();
+            renderGrid();
+            philatelyRenderSyncBar("philatelySyncBar");
+        });
+    </script>
+</body>
+
+</html>

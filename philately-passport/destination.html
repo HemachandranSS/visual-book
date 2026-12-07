@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destination — Philately Passport</title>
+    <link rel="stylesheet" href="../assets/index.css">
+    <style>
+        .visit-panel {
+            padding: 20px;
+            border-radius: 18px;
+            border: 1px solid var(--panel-border);
+            background: rgba(255, 255, 255, 0.06);
+            margin-bottom: 20px;
+        }
+
+        .visit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .visit-box {
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid var(--panel-border);
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+        .visit-box label {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .visit-box input[type="date"],
+        .visit-box textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--panel-border);
+            background: #0c1424;
+            color: #e8eef7;
+            color-scheme: dark;
+        }
+
+        .visit-box textarea.visit-notes {
+            min-height: 7.5rem;
+            resize: vertical;
+            line-height: 1.45;
+        }
+
+        .media-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        .media-links a {
+            padding: 12px 18px;
+            border-radius: 999px;
+            border: 1px solid var(--panel-border);
+            color: var(--text);
+            text-decoration: none;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .media-links a:hover {
+            border-color: #c9a227;
+        }
+
+        #subtitle {
+            color: var(--muted);
+            line-height: 1.55;
+        }
+
+        #subtitle strong {
+            color: var(--text);
+        }
+
+        .who-select {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .who-select button {
+            border-radius: 999px;
+            padding: 8px 14px;
+            border: 1px solid var(--panel-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .who-select button.is-on {
+            border-color: #c9a227;
+            background: rgba(201, 162, 39, 0.15);
+        }
+
+        .philately-sync {
+            margin: 16px 0 20px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 1px solid var(--panel-border);
+            background: rgba(201, 162, 39, 0.08);
+            font-size: 0.9rem;
+        }
+
+        .philately-sync-msg {
+            margin: 0 0 10px;
+            color: var(--muted);
+            line-height: 1.45;
+        }
+
+        .philately-sync-btn {
+            padding: 10px 16px;
+            border-radius: 999px;
+            border: 1px solid #c9a227;
+            background: rgba(201, 162, 39, 0.2);
+            color: var(--text);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="shell">
+        <p><a href="hub.html">← All 58 destinations</a></p>
+        <h1 id="title">Destination</h1>
+        <p id="subtitle" class="section-note"></p>
+
+        <div class="who-select" id="whoSelect"></div>
+
+        <div class="media-links" id="mediaLinks"></div>
+
+        <div class="philately-sync" id="philatelySyncBar"></div>
+
+        <section class="visit-panel">
+            <h2 class="section-title" style="margin:0 0 8px;">Stamp &amp; visit log</h2>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;">Tick when you collect the PPC at the post office. Changes are stored in <code>philately-passport/assets/progress.json</code> after you download and commit.</p>
+            <div class="visit-grid" id="visitGrid"></div>
+        </section>
+    </main>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        const params = new URLSearchParams(location.search);
+        const destId = parseInt(params.get("id") || "0", 10);
+        const dest = PHILATELY_DESTINATIONS.find(function (d) { return d.id === destId; });
+        let mediaWho = params.get("who") || "family";
+
+        if (!dest) {
+            document.getElementById("title").textContent = "Unknown destination";
+        } else {
+            document.getElementById("title").textContent = "Passport #" + dest.id + " — " + dest.name;
+            document.title = dest.name + " — Philately Passport";
+            document.getElementById("subtitle").innerHTML =
+                "📍 Collect PPC at <strong>" + (dest.place || dest.name) + "</strong><br>" +
+                [dest.district, dest.region, dest.page ? "booklet p." + dest.page : "", dest.category].filter(Boolean).join(" · ");
+        }
+
+        function buildMediaLinks() {
+            if (!dest) return;
+            const base = philatelyMediaBase(mediaWho, dest);
+            const enc = encodeURIComponent;
+            document.getElementById("mediaLinks").innerHTML =
+                '<a href="album.html?folder=' + enc(base + "/photos") + '">📷 Photo album</a>' +
+                '<a href="../pages/video_viewer.html?folder=' + enc(base + "/videos") + '">🎬 Trip videos</a>' +
+                '<a href="album.html?folder=' + enc(base + "/stamps") + '">📮 Stamp / passport scan</a>' +
+                '<a href="../pages/dual_pdf_viewer.html?book=' + enc(base + "/photos-pdf") + '">📕 Photos (PDF booklet)</a>';
+        }
+
+        function renderWhoSelect() {
+            const el = document.getElementById("whoSelect");
+            el.innerHTML = PHILATELY_FAMILY.map(function (m) {
+                return '<button type="button" data-who="' + m.id + '" class="' + (m.id === mediaWho ? "is-on" : "") + '">' +
+                    m.emoji + " Media: " + m.label + "</button>";
+            }).join("");
+            el.querySelectorAll("button").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    mediaWho = btn.dataset.who;
+                    renderWhoSelect();
+                    buildMediaLinks();
+                });
+            });
+        }
+
+        function escapeHtml(s) {
+            return String(s)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function renderVisitGrid() {
+            if (!dest) return;
+            const grid = document.getElementById("visitGrid");
+            grid.innerHTML = PHILATELY_FAMILY.filter(function (m) { return m.id !== "family"; }).map(function (m) {
+                const v = philatelyGetVisit(m.id, dest.id) || {};
+                return '<div class="visit-box" data-who="' + m.id + '">' +
+                    '<strong>' + m.emoji + " " + m.label + "</strong>" +
+                    '<label><input type="checkbox" class="stamped"' + (v.stamped ? " checked" : "") + '> PPC collected</label>' +
+                    '<label>Visit date <input type="date" class="visit-date" value="' + escapeHtml(v.date || "") + '"></label>' +
+                    '<label>Notes<textarea class="visit-notes" rows="6">' + escapeHtml(v.notes || "") + '</textarea></label>' +
+                    "</div>";
+            }).join("");
+
+            grid.querySelectorAll(".visit-box").forEach(function (box) {
+                const who = box.dataset.who;
+                function save() {
+                    philatelySetVisit(who, dest.id, {
+                        stamped: box.querySelector(".stamped").checked,
+                        date: box.querySelector(".visit-date").value,
+                        notes: box.querySelector(".visit-notes").value,
+                    });
+                    philatelyRenderSyncBar("philatelySyncBar");
+                }
+                box.querySelector(".stamped").addEventListener("change", save);
+                box.querySelector(".visit-date").addEventListener("change", save);
+                box.querySelector(".visit-notes").addEventListener("blur", save);
+            });
+        }
+
+        philatelyInitProgress().then(function () {
+            renderWhoSelect();
+            buildMediaLinks();
+            renderVisitGrid();
+            philatelyRenderSyncBar("philatelySyncBar");
+        });
+    </script>
+</body>
+
+</html>
