@@ -8,6 +8,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <link rel="stylesheet" href="../assets/dual_pdf_viewer.css">
+    <script src="../assets/site_paths.js"></script>
     <!-- <link rel="stylesheet" href="../assets/login.css" />
     <script src="../assets/login.js"></script> -->
 </head>
@@ -552,7 +553,7 @@
                 return null;
             }
 
-            const pageUrl = new URL(`${normalizeBookFolder(folder)}/${pageNum}.pdf`, window.location.origin + '/').toString();
+            const pageUrl = bookPageAssetUrl(normalizeBookFolder(folder), pageNum);
             const response = await fetch(pageUrl, { method: 'GET' });
             if (!response.ok) {
                 if (side === 'tm') bookHasMoreTm = false;
@@ -591,7 +592,7 @@
                 if (side === 'em' && !bilingualPairMode && encodedFolder !== normalizeBookFolder(bookFolderPath)) return;
                 if (side === 'em' && bilingualPairMode && encodedFolder !== normalizeBookFolder(bookFolderPath)) return;
 
-                const pageUrl = new URL(`${encodedFolder}/${pageNum}.pdf`, window.location.origin + '/').toString();
+                const pageUrl = bookPageAssetUrl(encodedFolder, pageNum);
                 fetch(pageUrl, { method: 'HEAD', cache: 'no-store' })
                     .then((response) => {
                         if (!response.ok) {
@@ -1110,17 +1111,25 @@
             link.remove();
         }
 
+        function bookPageAssetUrl(folder, pageNum) {
+            const path = `${folder}/${pageNum}.pdf`;
+            if (typeof assetUrl === 'function') {
+                return assetUrl(path);
+            }
+            return new URL(path.replace(/^\/+/, ''), window.location.origin + '/').toString();
+        }
+
         function normalizeBookFolder(folder) {
             const raw = (folder || '').trim();
             if (!raw) return '';
             if (/^https?:\/\//i.test(raw)) {
                 try {
-                    return new URL(raw).pathname.replace(/\/+$/, '');
+                    return new URL(raw).pathname.replace(/^\/+/, '').replace(/\/+$/, '');
                 } catch {
                     return raw.replace(/\/+$/, '');
                 }
             }
-            return raw.replace(/\/+$/, '');
+            return raw.replace(/^\/+/, '').replace(/\/+$/, '');
         }
     </script>
 </body>

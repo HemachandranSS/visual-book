@@ -55,6 +55,7 @@
         </div>
         <div class="album-stage" id="stage"></div>
     </main>
+    <script src="../assets/site_paths.js"></script>
     <script>
         const folder = new URLSearchParams(location.search).get("folder") || "";
         let page = 1;
@@ -69,17 +70,14 @@
             : "Pass ?folder=philately-passport/assets/media/.../photos";
 
         function pageUrl(n, ext) {
-            let u = new URL(folder + "/" + n + ext, location.origin + "/").toString();
+            let u = assetUrl(folder + "/" + n + ext);
             if (cacheBust) u += (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + encodeURIComponent(cacheBust);
             return u;
         }
 
         async function loadManifest() {
             try {
-                const r = await fetch(
-                    new URL(folder + "/manifest.json", location.origin + "/").toString(),
-                    { cache: "no-store" }
-                );
+                const r = await fetch(assetUrl(folder + "/manifest.json"), { cache: "no-store" });
                 if (!r.ok) return null;
                 const m = await r.json();
                 if (m.ext) albumExt = m.ext;
@@ -122,11 +120,18 @@
             exts.forEach(function (e) {
                 if (seen.indexOf(e) === -1) seen.push(e);
             });
+            if (maxPage && n >= 1 && n <= maxPage) {
+                return pageUrl(n, seen[0]);
+            }
             for (const ext of seen) {
                 const u = pageUrl(n, ext);
                 try {
                     const r = await fetch(u, { method: "HEAD" });
                     if (r.ok) return u;
+                } catch (_) { /* ignore */ }
+                try {
+                    const r = await fetch(u, { method: "GET", headers: { Range: "bytes=0-0" } });
+                    if (r.ok || r.status === 206) return u;
                 } catch (_) { /* ignore */ }
             }
             return null;

@@ -277,12 +277,18 @@ function getInactive() {
     return activePlayer === 1 ? videoPlayer2 : videoPlayer1;
 }
 
+function resolveAssetUrl(path) {
+    return typeof assetUrl === 'function'
+        ? assetUrl(path)
+        : new URL(path, `${window.location.origin}/`).toString();
+}
+
 function chunkUrl(index) {
-    return new URL(`${videoFolderPath}/${index}.mp4`, `${window.location.origin}/`).toString();
+    return resolveAssetUrl(`${videoFolderPath}/${index}.mp4`);
 }
 
 function metadataUrl(folder) {
-    return new URL(`${folder}/metadata.json`, `${window.location.origin}/`).toString();
+    return resolveAssetUrl(`${folder}/metadata.json`);
 }
 
 function togglePlayPause() {
@@ -355,7 +361,7 @@ function probeChunksInBackground(folder, token) {
 
     const probeNext = () => {
         if (token !== catalogToken) return;
-        const url = new URL(`${folder}/${index}.mp4`, `${window.location.origin}/`).toString();
+        const url = resolveAssetUrl(`${folder}/${index}.mp4`);
         fetch(url, { method: 'HEAD', cache: 'no-store' })
             .then((response) => {
                 if (token !== catalogToken) return;
