@@ -110,6 +110,7 @@ def page_shell(title: str, h1: str, body: str, script: str, back: bool = True) -
 
     <link rel="stylesheet" href="../assets/index.css">
     <link rel="stylesheet" href="../assets/login.css" />
+    <script src="../assets/firebase-config.js"></script>
     <script src="../assets/login.js"></script>
 {HEAD_STYLE}
 </head>
