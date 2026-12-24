@@ -52,6 +52,7 @@ function inferPageSection() {
     }
     if (path.includes('dual_pdf_viewer') || path.includes('single_pdf_viewer')) return 'viewers';
     if (path.includes('user_profile')) return 'hub';
+    if (path.includes('admin_users')) return 'admin';
     return 'hub';
 }
 
@@ -73,6 +74,7 @@ function needsEmailVerification(user) {
 
 function canAccessSection(profile, section) {
     if (!profile) return false;
+    if (section === 'admin') return profile.role === 'admin';
     if (profile.role === 'admin') return true;
     if (!profile.approved) return false;
     const sections = Array.isArray(profile.sections) ? profile.sections : [];
@@ -164,8 +166,20 @@ function resolveProfilePageHref() {
     return 'pages/user_profile.html';
 }
 
+function resolveAdminPageHref() {
+    const path = window.location.pathname || '';
+    if (/\/pages\//i.test(path)) {
+        return 'admin_users.html';
+    }
+    if (/philately-passport/i.test(path)) {
+        return '../pages/admin_users.html';
+    }
+    return 'pages/admin_users.html';
+}
+
 function ensureAuthNav() {
-    const href = resolveProfilePageHref();
+    const profile = window.__visualBookAuthProfile;
+    const profileHref = resolveProfilePageHref();
     let profileLink = document.getElementById('authProfileLink');
     if (!profileLink) {
         profileLink = document.createElement('a');
@@ -174,13 +188,31 @@ function ensureAuthNav() {
         profileLink.textContent = 'Profile';
         document.body.appendChild(profileLink);
     }
-    profileLink.href = href;
+    profileLink.href = profileHref;
     profileLink.hidden = false;
+
+    let adminLink = document.getElementById('authAdminLink');
+    const isAdmin = profile && profile.role === 'admin';
+    if (isAdmin) {
+        if (!adminLink) {
+            adminLink = document.createElement('a');
+            adminLink.id = 'authAdminLink';
+            adminLink.className = 'auth-admin-link';
+            adminLink.textContent = 'Admin';
+            document.body.appendChild(adminLink);
+        }
+        adminLink.href = resolveAdminPageHref();
+        adminLink.hidden = false;
+    } else if (adminLink) {
+        adminLink.hidden = true;
+    }
 }
 
 function hideAuthNav() {
     const profileLink = document.getElementById('authProfileLink');
     if (profileLink) profileLink.hidden = true;
+    const adminLink = document.getElementById('authAdminLink');
+    if (adminLink) adminLink.hidden = true;
 }
 
 function unlockUi(overlay, signOutBtn) {
@@ -414,6 +446,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         showOverlayMessage(overlay, errDiv, '', false);
+        window.__visualBookAuthProfile = currentProfile;
         unlockUi(overlay, signOutBtn);
         if (typeof auth !== 'undefined' && auth && auth.currentUser) {
             window.dispatchEvent(
@@ -465,6 +498,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!user) {
                 currentProfile = null;
                 profileCompletionUser = null;
+                window.__visualBookAuthProfile = null;
                 lockUi(overlay, signOutBtn);
                 showAuthPanel('signin');
                 return;

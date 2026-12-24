@@ -124,9 +124,11 @@ No book links or `booksN` paths were changed—only auth assets and HTML script 
 | `assets/firebase-config.example.js` | Template for new clones |
 | `assets/login.js` | Auth UI, Firestore user doc create/profile, page lock |
 | `assets/login.css` | Sign-in / sign-up overlay styles |
-| `pages/user_profile.html` | Profile page (reads Firestore + Auth) |
-| `assets/user_profile.js` | Fetches and renders `users/{uid}` |
-| `assets/user_profile.css` | Profile page layout |
+| `pages/user_profile.html` | Profile page (name, email, phone, city only) |
+| `pages/admin_users.html` | **Admin only** — lists all `users` docs |
+| `assets/user_profile.js` | Fetches and renders own `users/{uid}` |
+| `assets/admin_users.js` | Firestore collection query for admins |
+| `assets/user_profile.css` / `admin_users.css` | Page layout |
 | `firebase/firestore.rules` | Source of truth for Firestore security rules |
 | `docs/firebase-auth.md` | Short operational reference |
 | `docs/firebase-complete-setup.md` | This document |
@@ -173,7 +175,8 @@ Includes **index**, magazine/upsc/misc indexes, **philately-passport**, **dual_p
 ### After successful auth + profile
 
 - Overlay hides; **Profile** link and **Sign out** (top-right)
-- **My profile** hub card → `pages/user_profile.html` (Firestore + Auth fields)
+- **My profile** hub card → `pages/user_profile.html` (personal fields only)
+- **Admin** link (top bar, `role: admin` only) → `pages/admin_users.html` (all Firestore user rows)
 - Session persisted in browser (`LOCAL` persistence)
 
 ---

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Users</title>
+    <link rel="stylesheet" href="../assets/login.css" />
+    <link rel="stylesheet" href="../assets/admin_users.css" />
+    <script src="../assets/firebase-config.js"></script>
+    <script src="../assets/login.js"></script>
+    <script src="../assets/admin_users.js" defer></script>
+</head>
+
+<body class="admin-users-page">
+    <div class="admin-users-wrap">
+        <nav class="admin-users-nav">
+            <a href="../index.html">← Master Directory</a>
+            ·
+            <a href="user_profile.html">My profile</a>
+        </nav>
+        <header class="admin-users-header">
+            <h1>Admin — all users</h1>
+            <p>Same Firebase sign-in as the rest of the site. Only accounts with <code>role: admin</code> can view this page.</p>
+        </header>
+        <p class="admin-users-note">
+            User list comes from Firestore <code>users</code>. Auth metadata for other users is only visible in Firebase Console unless you add Cloud Functions later.
+        </p>
+        <div id="adminAuthPanel"></div>
+        <div id="adminUsersContent">
+            <div class="admin-users-loading">Loading…</div>
+        </div>
+    </div>
+</body>
+
+</html>

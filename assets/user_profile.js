@@ -46,38 +46,15 @@
 
     function renderProfile(root, authUser, firestoreData) {
         const data = firestoreData || {};
-        const approved = data.approved === true;
-        const role = data.role || 'guest';
-        const roleBadge =
-            role === 'admin'
-                ? '<span class="user-profile-badge is-admin">admin</span>'
-                : `<span class="user-profile-badge">${escapeHtml(role)}</span>`;
-        const approvedBadge = approved
-            ? '<span class="user-profile-badge">approved</span>'
-            : '<span class="user-profile-badge is-no">not approved</span>';
-
         root.innerHTML = `
             <section class="user-profile-section">
-                <h2>Profile (Firestore)</h2>
+                <h2>My details</h2>
                 <dl class="user-profile-dl">
                     ${row('Full name', escapeHtml(data.fullName || '—'))}
                     ${row('Email', escapeHtml(data.email || authUser.email || '—'))}
                     ${row('Phone', escapeHtml(data.phone || '—'))}
                     ${row('City', escapeHtml(data.city || '—'))}
-                    ${row('Role', roleBadge)}
-                    ${row('Access', approvedBadge)}
-                    ${row('Sections', `<div class="user-profile-chips">${sectionsHtml(data.sections)}</div>`)}
-                    ${row('Registered', formatTimestamp(data.createdAt))}
-                </dl>
-            </section>
-            <section class="user-profile-section">
-                <h2>Account (Firebase Auth)</h2>
-                <dl class="user-profile-dl">
-                    ${row('User ID', `<code>${escapeHtml(authUser.uid)}</code>`)}
-                    ${row('Sign-in method', escapeHtml(providerLabel(authUser)))}
-                    ${row('Email verified', authUser.emailVerified ? 'Yes' : 'No')}
-                    ${row('Account created', formatTimestamp(authUser.metadata?.creationTime))}
-                    ${row('Last sign-in', formatTimestamp(authUser.metadata?.lastSignInTime))}
+                    ${row('Member since', formatTimestamp(data.createdAt))}
                 </dl>
             </section>
         `;

@@ -183,6 +183,26 @@ html.locked body>*:not(#loginOverlay) {
     margin-top: 10px;
 }
 
+.auth-admin-link {
+    position: fixed;
+    top: 12px;
+    right: 178px;
+    z-index: 999998;
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    background: rgba(45, 30, 65, 0.88);
+    color: #f3e8ff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    font-family: "Inter", system-ui, sans-serif;
+}
+
+.auth-admin-link:hover {
+    background: rgba(60, 40, 85, 0.95);
+}
+
 .auth-profile-link {
     position: fixed;
     top: 12px;
