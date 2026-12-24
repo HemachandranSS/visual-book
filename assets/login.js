@@ -51,7 +51,24 @@ function inferPageSection() {
         return 'magazines';
     }
     if (path.includes('dual_pdf_viewer') || path.includes('single_pdf_viewer')) return 'viewers';
+    if (path.includes('user_profile')) return 'hub';
     return 'hub';
+}
+
+function emailVerificationContinueUrl() {
+    const host = window.location.hostname || '';
+    if (host === 'localhost' || host === '127.0.0.1') {
+        return `${window.location.origin}/`;
+    }
+    return 'https://hemachandranss.github.io/visual-book/';
+}
+
+function userHasPasswordProvider(user) {
+    return !!user?.providerData?.some((p) => p.providerId === 'password');
+}
+
+function needsEmailVerification(user) {
+    return !!(user && userHasPasswordProvider(user) && !user.emailVerified);
 }
 
 function canAccessSection(profile, section) {
@@ -75,9 +92,11 @@ function buildOverlayHtml() {
                 <div id="authPanelSignIn" class="auth-panel">
                     <h2>Sign in</h2>
                     <p class="login-subtitle">Use your existing account.</p>
-                    <input type="email" id="signInEmail" placeholder="Email" autocomplete="username" />
-                    <input type="password" id="signInPassword" placeholder="Password" autocomplete="current-password" />
-                    <button type="button" id="signInEmailBtn" class="login-primary">Sign in with email</button>
+                    <form id="signInForm" class="auth-form" action="#" method="post">
+                        <input type="email" id="signInEmail" name="email" placeholder="Email" autocomplete="username" required />
+                        <input type="password" id="signInPassword" name="password" placeholder="Password" autocomplete="current-password" required />
+                        <button type="submit" id="signInEmailBtn" class="login-primary">Sign in with email</button>
+                    </form>
                     <div class="login-divider"><span>or</span></div>
                     <button type="button" id="signInGoogleBtn" class="login-google">Sign in with Google</button>
                     <button type="button" id="goToSignUpBtn" class="login-link-btn">Don’t have an account? Sign up</button>
@@ -85,12 +104,14 @@ function buildOverlayHtml() {
                 <div id="authPanelSignUp" class="auth-panel" hidden>
                     <h2>Sign up</h2>
                     <p class="login-subtitle">Create a new account with your details.</p>
-                    <input type="text" id="regFullName" placeholder="Full name *" autocomplete="name" maxlength="120" />
-                    <input type="tel" id="regPhone" placeholder="Phone (optional)" autocomplete="tel" maxlength="20" />
-                    <input type="text" id="regCity" placeholder="City (optional)" autocomplete="address-level2" maxlength="80" />
-                    <input type="email" id="signUpEmail" placeholder="Email" autocomplete="email" />
-                    <input type="password" id="signUpPassword" placeholder="Password (min 6 characters)" autocomplete="new-password" />
-                    <button type="button" id="signUpEmailBtn" class="login-primary">Create account</button>
+                    <form id="signUpForm" class="auth-form" action="#" method="post">
+                        <input type="text" id="regFullName" name="fullName" placeholder="Full name *" autocomplete="name" maxlength="120" required />
+                        <input type="tel" id="regPhone" name="phone" placeholder="Phone (optional)" autocomplete="tel" maxlength="20" />
+                        <input type="text" id="regCity" name="city" placeholder="City (optional)" autocomplete="address-level2" maxlength="80" />
+                        <input type="email" id="signUpEmail" name="email" placeholder="Email" autocomplete="email" required />
+                        <input type="password" id="signUpPassword" name="password" placeholder="Password (min 6 characters)" autocomplete="new-password" minlength="6" required />
+                        <button type="submit" id="signUpEmailBtn" class="login-primary">Create account</button>
+                    </form>
                     <div class="login-divider"><span>or</span></div>
                     <button type="button" id="signUpGoogleBtn" class="login-google">Sign up with Google</button>
                     <button type="button" id="goToSignInBtn" class="login-link-btn">Already have an account? Sign in</button>
@@ -98,10 +119,20 @@ function buildOverlayHtml() {
                 <div id="authPanelProfile" class="auth-panel" hidden>
                     <h2>Complete profile</h2>
                     <p class="login-subtitle">Add your details to finish registration.</p>
-                    <input type="text" id="profileFullName" placeholder="Full name *" autocomplete="name" maxlength="120" />
-                    <input type="tel" id="profilePhone" placeholder="Phone (optional)" autocomplete="tel" maxlength="20" />
-                    <input type="text" id="profileCity" placeholder="City (optional)" autocomplete="address-level2" maxlength="80" />
-                    <button type="button" id="profileSaveBtn" class="login-primary">Save and continue</button>
+                    <form id="profileForm" class="auth-form" action="#" method="post">
+                        <input type="text" id="profileFullName" name="fullName" placeholder="Full name *" autocomplete="name" maxlength="120" required />
+                        <input type="tel" id="profilePhone" name="phone" placeholder="Phone (optional)" autocomplete="tel" maxlength="20" />
+                        <input type="text" id="profileCity" name="city" placeholder="City (optional)" autocomplete="address-level2" maxlength="80" />
+                        <button type="submit" id="profileSaveBtn" class="login-primary">Save and continue</button>
+                    </form>
+                </div>
+                <div id="authPanelVerifyEmail" class="auth-panel" hidden>
+                    <h2>Verify your email</h2>
+                    <p class="login-subtitle">Email/password accounts must confirm their address before using the site.</p>
+                    <p class="login-verify-email">We sent a link to <strong id="verifyEmailAddress">your email</strong>. Open it, then click below.</p>
+                    <button type="button" id="checkVerifyEmailBtn" class="login-primary">I verified — continue</button>
+                    <button type="button" id="resendVerifyEmailBtn" class="login-secondary">Resend confirmation email</button>
+                    <button type="button" id="verifySignOutBtn" class="login-link-btn">Sign out</button>
                 </div>
                 <div id="loginError"></div>
                 <p id="loginStatus" class="login-status" hidden></p>
@@ -122,16 +153,48 @@ function showOverlayMessage(overlay, errDiv, message, isError) {
     }
 }
 
+function resolveProfilePageHref() {
+    const path = window.location.pathname || '';
+    if (/\/pages\//i.test(path)) {
+        return 'user_profile.html';
+    }
+    if (/philately-passport/i.test(path)) {
+        return '../pages/user_profile.html';
+    }
+    return 'pages/user_profile.html';
+}
+
+function ensureAuthNav() {
+    const href = resolveProfilePageHref();
+    let profileLink = document.getElementById('authProfileLink');
+    if (!profileLink) {
+        profileLink = document.createElement('a');
+        profileLink.id = 'authProfileLink';
+        profileLink.className = 'auth-profile-link';
+        profileLink.textContent = 'Profile';
+        document.body.appendChild(profileLink);
+    }
+    profileLink.href = href;
+    profileLink.hidden = false;
+}
+
+function hideAuthNav() {
+    const profileLink = document.getElementById('authProfileLink');
+    if (profileLink) profileLink.hidden = true;
+}
+
 function unlockUi(overlay, signOutBtn) {
     if (overlay) overlay.classList.add('hidden');
     document.documentElement.classList.remove('locked');
     if (signOutBtn) signOutBtn.hidden = false;
+    ensureAuthNav();
 }
 
 function lockUi(overlay, signOutBtn) {
     document.documentElement.classList.add('locked');
     if (overlay) overlay.classList.remove('hidden');
     if (signOutBtn) signOutBtn.hidden = true;
+    hideAuthNav();
 }
 
 function readPendingProfile() {
@@ -247,6 +310,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const panelSignIn = document.getElementById('authPanelSignIn');
     const panelSignUp = document.getElementById('authPanelSignUp');
     const panelProfile = document.getElementById('authPanelProfile');
+    const panelVerifyEmail = document.getElementById('authPanelVerifyEmail');
+    const verifyEmailAddressEl = document.getElementById('verifyEmailAddress');
     const signInEmailInput = document.getElementById('signInEmail');
     const signInPasswordInput = document.getElementById('signInPassword');
     const signUpEmailInput = document.getElementById('signUpEmail');
@@ -271,7 +336,35 @@ document.addEventListener('DOMContentLoaded', () => {
         if (panelSignIn) panelSignIn.hidden = panel !== 'signin';
         if (panelSignUp) panelSignUp.hidden = panel !== 'signup';
         if (panelProfile) panelProfile.hidden = panel !== 'profile';
+        if (panelVerifyEmail) panelVerifyEmail.hidden = panel !== 'verify';
         errDiv.textContent = '';
+    }
+
+    async function sendVerificationEmail(user) {
+        const actionCodeSettings = {
+            url: emailVerificationContinueUrl(),
+            handleCodeInApp: false,
+        };
+        await user.sendEmailVerification(actionCodeSettings);
+    }
+
+    function showEmailVerificationPanel(user) {
+        lockUi(overlay, signOutBtn);
+        showAuthPanel('verify');
+        if (verifyEmailAddressEl && user?.email) {
+            verifyEmailAddressEl.textContent = user.email;
+        }
+        showOverlayMessage(
+            overlay,
+            errDiv,
+            '',
+            false
+        );
+        const status = document.getElementById('loginStatus');
+        if (status) {
+            status.hidden = false;
+            status.textContent = 'Check your inbox (and spam) for the confirmation email.';
+        }
     }
 
     function collectSignUpFields() {
@@ -322,9 +415,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         showOverlayMessage(overlay, errDiv, '', false);
         unlockUi(overlay, signOutBtn);
+        if (typeof auth !== 'undefined' && auth && auth.currentUser) {
+            window.dispatchEvent(
+                new CustomEvent('visualbook-auth-ready', {
+                    detail: { user: auth.currentUser, profile: currentProfile },
+                })
+            );
+        }
     }
 
     async function handleAuthedUser(user) {
+        if (needsEmailVerification(user)) {
+            try {
+                await ensureUserDoc(db, user);
+            } catch (e) {
+                console.error(e);
+            }
+            showEmailVerificationPanel(user);
+            return;
+        }
+
         currentProfile = await ensureUserDoc(db, user);
         if (currentProfile.needsProfile) {
             showProfileCompletion(user);
@@ -371,7 +481,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('goToSignUpBtn').addEventListener('click', () => showAuthPanel('signup'));
         document.getElementById('goToSignInBtn').addEventListener('click', () => showAuthPanel('signin'));
 
-        document.getElementById('signInEmailBtn').addEventListener('click', async () => {
+        async function submitSignInEmail() {
             errDiv.textContent = '';
             try {
                 await auth.signInWithEmailAndPassword(
@@ -381,9 +491,9 @@ document.addEventListener('DOMContentLoaded', () => {
             } catch (e) {
                 showOverlayMessage(overlay, errDiv, e.message || 'Sign in failed.', true);
             }
-        });
+        }
 
-        document.getElementById('signUpEmailBtn').addEventListener('click', async () => {
+        async function submitSignUpEmail() {
             errDiv.textContent = '';
             const fields = validateSignUpFields();
             if (!fields) return;
@@ -393,14 +503,25 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             try {
                 savePendingProfile(fields);
-                await auth.createUserWithEmailAndPassword(
+                const credential = await auth.createUserWithEmailAndPassword(
                     signUpEmailInput.value.trim(),
                     signUpPasswordInput.value
                 );
+                await sendVerificationEmail(credential.user);
             } catch (e) {
                 sessionStorage.removeItem(PENDING_PROFILE_KEY);
                 showOverlayMessage(overlay, errDiv, e.message || 'Sign up failed.', true);
             }
+        }
+
+        document.getElementById('signInForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            submitSignInEmail();
+        });
+
+        document.getElementById('signUpForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            submitSignUpEmail();
         });
 
         document.getElementById('signInGoogleBtn').addEventListener('click', async () => {
@@ -428,7 +549,50 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        document.getElementById('profileSaveBtn').addEventListener('click', async () => {
+        document.getElementById('resendVerifyEmailBtn').addEventListener('click', async () => {
+            errDiv.textContent = '';
+            const user = auth.currentUser;
+            if (!user) return;
+            try {
+                await sendVerificationEmail(user);
+                const status = document.getElementById('loginStatus');
+                if (status) {
+                    status.hidden = false;
+                    status.textContent = 'Confirmation email sent again.';
+                }
+            } catch (e) {
+                showOverlayMessage(overlay, errDiv, e.message || 'Could not resend email.', true);
+            }
+        });
+
+        document.getElementById('checkVerifyEmailBtn').addEventListener('click', async () => {
+            errDiv.textContent = '';
+            const user = auth.currentUser;
+            if (!user) return;
+            try {
+                await user.reload();
+                const refreshed = auth.currentUser;
+                if (needsEmailVerification(refreshed)) {
+                    showOverlayMessage(
+                        overlay,
+                        errDiv,
+                        'Email not verified yet. Open the link in the email, then try again.',
+                        true
+                    );
+                    return;
+                }
+                const status = document.getElementById('loginStatus');
+                if (status) status.hidden = true;
+                await handleAuthedUser(refreshed);
+            } catch (e) {
+                showOverlayMessage(overlay, errDiv, e.message || 'Could not refresh status.', true);
+            }
+        });
+
+        document.getElementById('verifySignOutBtn').addEventListener('click', () => auth.signOut());
+
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
             errDiv.textContent = '';
             const user = profileCompletionUser;
             if (!user) return;
@@ -449,16 +613,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (signOutBtn) {
             signOutBtn.addEventListener('click', () => auth.signOut());
         }
-
-        signInEmailInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') document.getElementById('signInEmailBtn').click();
-        });
-        signInPasswordInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') document.getElementById('signInEmailBtn').click();
-        });
-        signUpPasswordInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') document.getElementById('signUpEmailBtn').click();
-        });
         setTimeout(() => signInEmailInput.focus(), 50);
 
         showAuthPanel('signin');

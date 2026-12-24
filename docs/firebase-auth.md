@@ -1,6 +1,8 @@
 # Firebase auth (static site, no custom backend)
 
-The site uses **Firebase Authentication** + **Firestore** `users/{uid}` for optional section access. New sign-ups are **approved by default** (`approved: true`). Book URLs and indexes are unchanged; only the login gate is Firebase-based.
+> **Full record of Firebase / GCP setup:** see **[firebase-complete-setup.md](./firebase-complete-setup.md)** (project IDs, Console steps, rules, operations, links).
+
+The site uses **Firebase Authentication** + **Firestore** `users/{uid}` for optional section access. New sign-ups are **approved by default** (`approved: true`). **Email/password** users must **verify email** before the site unlocks; Google users do not. Book URLs and indexes are unchanged; only the login gate is Firebase-based.
 
 ## One-time setup
 
@@ -24,7 +26,7 @@ To **block** someone or limit areas, edit their document in **Firestore** (Conso
 | `role` | `admin` = full access regardless of `sections` |
 | `sections` | Empty array = full access when approved. Or restrict, e.g. `["visual","magazines","upsc","philately","miscellaneous","hub"]`. Use `["all"]` for explicit full access. |
 
-Clients cannot update their own doc (rules block writes after create).
+Clients cannot change `role` / `approved` / `sections` after create; one **update** is allowed only to add `fullName` / `phone` / `city` when missing.
 
 ## Section names (pathname-based)
 
