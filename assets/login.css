@@ -186,3 +186,47 @@ html.locked body>*:not(#loginOverlay) {
 .auth-sign-out:hover {
     background: rgba(30, 50, 65, 0.95);
 }
+
+.auth-panel h2 {
+    margin: 0 0 6px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+}
+
+.auth-panel .login-subtitle {
+    margin: 0 0 16px !important;
+}
+
+.auth-panel input {
+    margin-bottom: 10px;
+}
+
+.auth-panel .login-primary {
+    margin-top: 4px;
+}
+
+.auth-panel .login-google {
+    margin-top: 0 !important;
+}
+
+.login-link-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 0;
+    border: none !important;
+    background: transparent !important;
+    color: rgba(167, 220, 255, 0.95) !important;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: none !important;
+}
+
+.login-link-btn:hover {
+    text-decoration: underline;
+    transform: none !important;
+}

@@ -1,6 +1,7 @@
 document.documentElement.classList.add('locked');
 
 const FIREBASE_SDK_VERSION = '10.14.1';
+const PENDING_PROFILE_KEY = 'pendingUserProfile_v1';
 
 const firebaseScriptUrls = [
     `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-app-compat.js`,
@@ -71,15 +72,38 @@ function buildOverlayHtml() {
     return `
         <div id="loginOverlay">
             <div class="login-card">
-                <h2>Sign in</h2>
-                <p class="login-subtitle">Firebase account required. New users need approval in Firestore.</p>
-                <input type="email" id="loginEmail" placeholder="Email" autocomplete="username" />
-                <input type="password" id="loginPassword" placeholder="Password" autocomplete="current-password" />
+                <div id="authPanelSignIn" class="auth-panel">
+                    <h2>Sign in</h2>
+                    <p class="login-subtitle">Use your existing account.</p>
+                    <input type="email" id="signInEmail" placeholder="Email" autocomplete="username" />
+                    <input type="password" id="signInPassword" placeholder="Password" autocomplete="current-password" />
+                    <button type="button" id="signInEmailBtn" class="login-primary">Sign in with email</button>
+                    <div class="login-divider"><span>or</span></div>
+                    <button type="button" id="signInGoogleBtn" class="login-google">Sign in with Google</button>
+                    <button type="button" id="goToSignUpBtn" class="login-link-btn">Don’t have an account? Sign up</button>
+                </div>
+                <div id="authPanelSignUp" class="auth-panel" hidden>
+                    <h2>Sign up</h2>
+                    <p class="login-subtitle">Create a new account with your details.</p>
+                    <input type="text" id="regFullName" placeholder="Full name *" autocomplete="name" maxlength="120" />
+                    <input type="tel" id="regPhone" placeholder="Phone (optional)" autocomplete="tel" maxlength="20" />
+                    <input type="text" id="regCity" placeholder="City (optional)" autocomplete="address-level2" maxlength="80" />
+                    <input type="email" id="signUpEmail" placeholder="Email" autocomplete="email" />
+                    <input type="password" id="signUpPassword" placeholder="Password (min 6 characters)" autocomplete="new-password" />
+                    <button type="button" id="signUpEmailBtn" class="login-primary">Create account</button>
+                    <div class="login-divider"><span>or</span></div>
+                    <button type="button" id="signUpGoogleBtn" class="login-google">Sign up with Google</button>
+                    <button type="button" id="goToSignInBtn" class="login-link-btn">Already have an account? Sign in</button>
+                </div>
+                <div id="authPanelProfile" class="auth-panel" hidden>
+                    <h2>Complete profile</h2>
+                    <p class="login-subtitle">Add your details to finish registration.</p>
+                    <input type="text" id="profileFullName" placeholder="Full name *" autocomplete="name" maxlength="120" />
+                    <input type="tel" id="profilePhone" placeholder="Phone (optional)" autocomplete="tel" maxlength="20" />
+                    <input type="text" id="profileCity" placeholder="City (optional)" autocomplete="address-level2" maxlength="80" />
+                    <button type="button" id="profileSaveBtn" class="login-primary">Save and continue</button>
+                </div>
                 <div id="loginError"></div>
-                <button type="button" id="loginBtn" class="login-primary">Sign in with email</button>
-                <button type="button" id="loginSignupBtn" class="login-secondary">Create account</button>
-                <div class="login-divider"><span>or</span></div>
-                <button type="button" id="loginGoogleBtn" class="login-google">Continue with Google</button>
                 <p id="loginStatus" class="login-status" hidden></p>
             </div>
         </div>
@@ -110,21 +134,94 @@ function lockUi(overlay, signOutBtn) {
     if (signOutBtn) signOutBtn.hidden = true;
 }
 
+function readPendingProfile() {
+    try {
+        const raw = sessionStorage.getItem(PENDING_PROFILE_KEY);
+        if (!raw) return null;
+        sessionStorage.removeItem(PENDING_PROFILE_KEY);
+        return JSON.parse(raw);
+    } catch {
+        return null;
+    }
+}
+
+function savePendingProfile(fields) {
+    sessionStorage.setItem(PENDING_PROFILE_KEY, JSON.stringify(fields));
+}
+
+function normalizeProfileFields(source) {
+    return {
+        fullName: String(source?.fullName || '').trim(),
+        phone: String(source?.phone || '').trim(),
+        city: String(source?.city || '').trim(),
+    };
+}
+
+function buildUserCreatePayload(user, profileFields) {
+    const fields = normalizeProfileFields(profileFields);
+    return {
+        email: user.email || '',
+        fullName: fields.fullName,
+        phone: fields.phone,
+        city: fields.city,
+        role: 'guest',
+        approved: true,
+        sections: [],
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+    };
+}
+
 async function ensureUserDoc(db, user) {
     const ref = db.collection('users').doc(user.uid);
     const snap = await ref.get();
     if (snap.exists) {
-        return snap.data();
+        const data = snap.data();
+        if (!data.fullName) {
+            return { ...data, needsProfile: true };
+        }
+        return data;
     }
-    const payload = {
-        email: user.email || '',
-        role: 'guest',
-        approved: false,
-        sections: [],
-        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+
+    const pending = readPendingProfile();
+    const fromPending = normalizeProfileFields(pending);
+    const fromGoogle = normalizeProfileFields({ fullName: user.displayName || '' });
+    const merged = {
+        fullName: fromPending.fullName || fromGoogle.fullName,
+        phone: fromPending.phone,
+        city: fromPending.city,
     };
+
+    if (!merged.fullName) {
+        return { needsProfile: true };
+    }
+
+    const payload = buildUserCreatePayload(user, merged);
     await ref.set(payload);
-    return { email: payload.email, role: payload.role, approved: payload.approved, sections: payload.sections };
+    return payload;
+}
+
+async function createUserDocFromForm(db, user, profileFields) {
+    const fields = normalizeProfileFields(profileFields);
+    if (!fields.fullName) {
+        throw new Error('Full name is required.');
+    }
+    const ref = db.collection('users').doc(user.uid);
+    const snap = await ref.get();
+    if (snap.exists) {
+        const existing = snap.data();
+        if (existing.fullName) {
+            return existing;
+        }
+        await ref.update({
+            fullName: fields.fullName,
+            phone: fields.phone,
+            city: fields.city,
+        });
+        return { ...existing, fullName: fields.fullName, phone: fields.phone, city: fields.city };
+    }
+    const payload = buildUserCreatePayload(user, fields);
+    await ref.set(payload);
+    return payload;
 }
 
 function configErrorOverlay() {
@@ -147,29 +244,68 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const overlay = document.getElementById('loginOverlay');
-    const emailInput = document.getElementById('loginEmail');
-    const pwInput = document.getElementById('loginPassword');
+    const panelSignIn = document.getElementById('authPanelSignIn');
+    const panelSignUp = document.getElementById('authPanelSignUp');
+    const panelProfile = document.getElementById('authPanelProfile');
+    const signInEmailInput = document.getElementById('signInEmail');
+    const signInPasswordInput = document.getElementById('signInPassword');
+    const signUpEmailInput = document.getElementById('signUpEmail');
+    const signUpPasswordInput = document.getElementById('signUpPassword');
+    const regFullNameInput = document.getElementById('regFullName');
+    const regPhoneInput = document.getElementById('regPhone');
+    const regCityInput = document.getElementById('regCity');
+    const profileFullNameInput = document.getElementById('profileFullName');
+    const profilePhoneInput = document.getElementById('profilePhone');
+    const profileCityInput = document.getElementById('profileCity');
     const errDiv = document.getElementById('loginError');
-    const signInBtn = document.getElementById('loginBtn');
-    const signUpBtn = document.getElementById('loginSignupBtn');
-    const googleBtn = document.getElementById('loginGoogleBtn');
     const signOutBtn = document.getElementById('authSignOutBtn');
 
     let auth = null;
     let db = null;
     let currentProfile = null;
+    let profileCompletionUser = null;
 
     const pageSection = inferPageSection();
 
-    async function handleAuthedUser(user) {
-        currentProfile = await ensureUserDoc(db, user);
+    function showAuthPanel(panel) {
+        if (panelSignIn) panelSignIn.hidden = panel !== 'signin';
+        if (panelSignUp) panelSignUp.hidden = panel !== 'signup';
+        if (panelProfile) panelProfile.hidden = panel !== 'profile';
+        errDiv.textContent = '';
+    }
+
+    function collectSignUpFields() {
+        return normalizeProfileFields({
+            fullName: regFullNameInput?.value,
+            phone: regPhoneInput?.value,
+            city: regCityInput?.value,
+        });
+    }
+
+    function collectProfileFields() {
+        return normalizeProfileFields({
+            fullName: profileFullNameInput?.value,
+            phone: profilePhoneInput?.value,
+            city: profileCityInput?.value,
+        });
+    }
+
+    function showProfileCompletion(user) {
+        profileCompletionUser = user;
+        lockUi(overlay, signOutBtn);
+        showAuthPanel('profile');
+        if (profileFullNameInput && !profileFullNameInput.value) {
+            profileFullNameInput.value = user.displayName || '';
+        }
+    }
+
+    async function finishAuthSuccess() {
         if (!currentProfile.approved && currentProfile.role !== 'admin') {
             lockUi(overlay, signOutBtn);
             showOverlayMessage(
                 overlay,
                 errDiv,
-                'Your account is waiting for approval. Ask the site owner to set approved: true in Firestore users/' +
-                    user.uid,
+                'Your account is not approved. Contact the site owner.',
                 true
             );
             return;
@@ -179,13 +315,31 @@ document.addEventListener('DOMContentLoaded', () => {
             showOverlayMessage(
                 overlay,
                 errDiv,
-                `You don't have access to this section (${pageSection}). Update sections in Firestore.`,
+                `You don't have access to this section (${pageSection}).`,
                 true
             );
             return;
         }
         showOverlayMessage(overlay, errDiv, '', false);
         unlockUi(overlay, signOutBtn);
+    }
+
+    async function handleAuthedUser(user) {
+        currentProfile = await ensureUserDoc(db, user);
+        if (currentProfile.needsProfile) {
+            showProfileCompletion(user);
+            return;
+        }
+        await finishAuthSuccess();
+    }
+
+    function validateSignUpFields() {
+        const fields = collectSignUpFields();
+        if (!fields.fullName) {
+            showOverlayMessage(overlay, errDiv, 'Full name is required.', true);
+            return null;
+        }
+        return fields;
     }
 
     async function initFirebase() {
@@ -200,7 +354,9 @@ document.addEventListener('DOMContentLoaded', () => {
         auth.onAuthStateChanged(async (user) => {
             if (!user) {
                 currentProfile = null;
+                profileCompletionUser = null;
                 lockUi(overlay, signOutBtn);
+                showAuthPanel('signin');
                 return;
             }
             try {
@@ -212,26 +368,44 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        signInBtn.addEventListener('click', async () => {
+        document.getElementById('goToSignUpBtn').addEventListener('click', () => showAuthPanel('signup'));
+        document.getElementById('goToSignInBtn').addEventListener('click', () => showAuthPanel('signin'));
+
+        document.getElementById('signInEmailBtn').addEventListener('click', async () => {
             errDiv.textContent = '';
             try {
-                await auth.signInWithEmailAndPassword(emailInput.value.trim(), pwInput.value);
+                await auth.signInWithEmailAndPassword(
+                    signInEmailInput.value.trim(),
+                    signInPasswordInput.value
+                );
             } catch (e) {
                 showOverlayMessage(overlay, errDiv, e.message || 'Sign in failed.', true);
             }
         });
 
-        signUpBtn.addEventListener('click', async () => {
+        document.getElementById('signUpEmailBtn').addEventListener('click', async () => {
             errDiv.textContent = '';
+            const fields = validateSignUpFields();
+            if (!fields) return;
+            if (signUpPasswordInput.value.length < 6) {
+                showOverlayMessage(overlay, errDiv, 'Password must be at least 6 characters.', true);
+                return;
+            }
             try {
-                await auth.createUserWithEmailAndPassword(emailInput.value.trim(), pwInput.value);
+                savePendingProfile(fields);
+                await auth.createUserWithEmailAndPassword(
+                    signUpEmailInput.value.trim(),
+                    signUpPasswordInput.value
+                );
             } catch (e) {
+                sessionStorage.removeItem(PENDING_PROFILE_KEY);
                 showOverlayMessage(overlay, errDiv, e.message || 'Sign up failed.', true);
             }
         });
 
-        googleBtn.addEventListener('click', async () => {
+        document.getElementById('signInGoogleBtn').addEventListener('click', async () => {
             errDiv.textContent = '';
+            sessionStorage.removeItem(PENDING_PROFILE_KEY);
             try {
                 const provider = new firebase.auth.GoogleAuthProvider();
                 await auth.signInWithPopup(provider);
@@ -240,16 +414,54 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
+        document.getElementById('signUpGoogleBtn').addEventListener('click', async () => {
+            errDiv.textContent = '';
+            const fields = validateSignUpFields();
+            if (!fields) return;
+            savePendingProfile(fields);
+            try {
+                const provider = new firebase.auth.GoogleAuthProvider();
+                await auth.signInWithPopup(provider);
+            } catch (e) {
+                sessionStorage.removeItem(PENDING_PROFILE_KEY);
+                showOverlayMessage(overlay, errDiv, e.message || 'Google sign-up failed.', true);
+            }
+        });
+
+        document.getElementById('profileSaveBtn').addEventListener('click', async () => {
+            errDiv.textContent = '';
+            const user = profileCompletionUser;
+            if (!user) return;
+            const fields = collectProfileFields();
+            if (!fields.fullName) {
+                showOverlayMessage(overlay, errDiv, 'Full name is required.', true);
+                return;
+            }
+            try {
+                currentProfile = await createUserDocFromForm(db, user, fields);
+                profileCompletionUser = null;
+                await finishAuthSuccess();
+            } catch (e) {
+                showOverlayMessage(overlay, errDiv, e.message || 'Could not save profile.', true);
+            }
+        });
+
         if (signOutBtn) {
             signOutBtn.addEventListener('click', () => auth.signOut());
         }
 
-        const tryEnter = (e) => {
-            if (e.key === 'Enter') signInBtn.click();
-        };
-        if (emailInput) emailInput.addEventListener('keydown', tryEnter);
-        if (pwInput) pwInput.addEventListener('keydown', tryEnter);
-        if (emailInput) setTimeout(() => emailInput.focus(), 50);
+        signInEmailInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') document.getElementById('signInEmailBtn').click();
+        });
+        signInPasswordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') document.getElementById('signInEmailBtn').click();
+        });
+        signUpPasswordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') document.getElementById('signUpEmailBtn').click();
+        });
+        setTimeout(() => signInEmailInput.focus(), 50);
+
+        showAuthPanel('signin');
     }
 
     initFirebase().catch((err) => {

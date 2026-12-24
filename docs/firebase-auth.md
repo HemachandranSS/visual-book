@@ -1,6 +1,6 @@
 # Firebase auth (static site, no custom backend)
 
-The site uses **Firebase Authentication** + **Firestore** `users/{uid}` for approval and optional section access. Book URLs and indexes are unchanged; only the login gate is Firebase-based.
+The site uses **Firebase Authentication** + **Firestore** `users/{uid}` for optional section access. New sign-ups are **approved by default** (`approved: true`). Book URLs and indexes are unchanged; only the login gate is Firebase-based.
 
 ## One-time setup
 
@@ -10,19 +10,21 @@ The site uses **Firebase Authentication** + **Firestore** `users/{uid}` for appr
 4. **Firestore** → Create database (production mode). Deploy rules from `firebase/firestore.rules` (CLI or paste in Console → Rules).
 5. **Project settings** → Your apps → Web app → copy config into `assets/firebase-config.js` (see `firebase-config.example.js`).
 
-## Approve users
+## User documents
 
-After someone signs in the first time, a document `users/{uid}` is created with `approved: false`.
+On first sign-in (or email registration), the app creates `users/{uid}` with `approved: true`, `role: guest`, and profile fields: **fullName** (required), **phone**, **city** (optional).
 
-In **Firestore**, edit that document:
+**Sign in** and **Sign up** are separate screens (link at the bottom to switch). Sign up collects full name (required), phone, city, email, and password. **Sign in with Google** is only on the sign-in screen; **Sign up with Google** requires profile fields first. New Google users from sign-in alone are prompted on **Complete profile** once.
+
+To **block** someone or limit areas, edit their document in **Firestore** (Console only):
 
 | Field | Meaning |
 |--------|---------|
-| `approved` | `true` to unlock the site |
+| `approved` | Set `false` to deny access |
 | `role` | `admin` = full access regardless of `sections` |
 | `sections` | Empty array = full access when approved. Or restrict, e.g. `["visual","magazines","upsc","philately","miscellaneous","hub"]`. Use `["all"]` for explicit full access. |
 
-`admin` can set any fields via Console; clients cannot update their own doc (rules block writes after create).
+Clients cannot update their own doc (rules block writes after create).
 
 ## Section names (pathname-based)
 

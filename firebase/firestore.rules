@@ -6,15 +6,37 @@ service cloud.firestore {
 
       allow create: if request.auth != null
         && request.auth.uid == userId
-        && request.resource.data.approved == false
+        && request.resource.data.approved == true
         && request.resource.data.role == 'guest'
         && request.resource.data.email == request.auth.token.email
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() > 0
+        && request.resource.data.fullName.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 20
+        && request.resource.data.city is string
+        && request.resource.data.city.size() <= 80
         && request.resource.data.keys().hasOnly([
-          'email', 'role', 'approved', 'sections', 'createdAt'
+          'email', 'fullName', 'phone', 'city', 'role', 'approved', 'sections', 'createdAt'
         ])
         && request.resource.data.sections == [];
 
-      allow update, delete: if false;
+      allow update: if request.auth != null
+        && request.auth.uid == userId
+        && (!('fullName' in resource.data) || resource.data.fullName == '')
+        && request.resource.data.fullName is string
+        && request.resource.data.fullName.size() > 0
+        && request.resource.data.fullName.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 20
+        && request.resource.data.city is string
+        && request.resource.data.city.size() <= 80
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.approved == resource.data.approved
+        && request.resource.data.sections == resource.data.sections;
+
+      allow delete: if false;
     }
   }
 }
