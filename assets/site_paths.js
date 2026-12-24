@@ -20,8 +20,8 @@
         const rel = String(relativePath || "").replace(/^\/+/, "");
         if (!rel) return global.location.origin + "/";
         if (/^https?:\/\//i.test(rel)) return rel;
-        // Magazine/book repos on the same host (not under /visual-book/).
-        if (/^books\d+\//i.test(rel)) {
+        // Magazine / DK repos on the same host (not under /visual-book/).
+        if (/^books\d+\//i.test(rel) || /^books\/books\//i.test(rel)) {
             return new URL("/" + rel, global.location.origin).href;
         }
         const root = repoRootPathname();

@@ -90,6 +90,9 @@
         let bookPages = [];
         let bookPageBuffers = [];
         let bookFolderPath = '';
+        /** When `book=` is an absolute URL, fetch pages from this base (not under /visual-book/). */
+        let bookFolderAbsoluteBase = '';
+        let bookFolderAbsoluteBaseTm = '';
         let bookHasMore = true;
         let bookTotalPagesResolved = false;
         let bookFolderPathTm = '';
@@ -128,9 +131,12 @@
         const mobileNextBtn = document.getElementById('mobileNextBtn');
 
         const params = new URLSearchParams(window.location.search);
-        const bookName = normalizeBookFolder(params.get('book'));
-        const bookEmParam = normalizeBookFolder(params.get('bookEm'));
-        const bookTmParam = normalizeBookFolder(params.get('bookTm'));
+        const bookParamRaw = params.get('book');
+        const bookEmParamRaw = params.get('bookEm');
+        const bookTmParamRaw = params.get('bookTm');
+        const bookName = normalizeBookFolder(bookParamRaw);
+        const bookEmParam = normalizeBookFolder(bookEmParamRaw);
+        const bookTmParam = normalizeBookFolder(bookTmParamRaw);
         const pdfParam = params.get('pdf');
         let headerHideTimer = null;
         let headerPinned = false;
@@ -290,13 +296,13 @@
             subtitle.textContent = 'English (left) · Tamil (right) — same page number';
             bookBadge.style.display = 'inline-flex';
             bookBadge.textContent = 'EN + TA';
-            loadBilingualPairFromFolders(bookEmParam, bookTmParam);
+            loadBilingualPairFromFolders(bookEmParamRaw, bookTmParamRaw);
         } else if (bookName) {
             bookMode = true;
             subtitle.textContent = 'Loading pages from a book folder';
             bookBadge.style.display = 'inline-flex';
             bookBadge.textContent = titleize(bookName);
-            loadBookFromFolder(bookName);
+            loadBookFromFolder(bookParamRaw);
         } else if (pdfParam) {
             subtitle.textContent = 'Loading a single PDF file';
             loadPdfFromUrl(pdfParam);
@@ -400,6 +406,7 @@
         async function loadBookFromFolder(folder) {
             showLoading();
             try {
+                bookFolderAbsoluteBase = absoluteBookBaseFromParam(folder);
                 const normalizedFolder = normalizeBookFolder(folder);
                 bookFolderPath = normalizedFolder;
                 bookPages = [];
@@ -427,6 +434,8 @@
         async function loadBilingualPairFromFolders(emFolder, tmFolder) {
             showLoading();
             try {
+                bookFolderAbsoluteBase = absoluteBookBaseFromParam(emFolder);
+                bookFolderAbsoluteBaseTm = absoluteBookBaseFromParam(tmFolder);
                 bookFolderPath = normalizeBookFolder(emFolder);
                 bookFolderPathTm = normalizeBookFolder(tmFolder);
                 bookPages = [];
@@ -1111,8 +1120,34 @@
             link.remove();
         }
 
+        function absoluteBookBaseFromParam(raw) {
+            const trimmed = String(raw || '').trim();
+            if (/^https?:\/\//i.test(trimmed)) {
+                try {
+                    const url = new URL(trimmed);
+                    if (!/^\/books\/books\//i.test(url.pathname)) return '';
+                    return (url.origin + url.pathname).replace(/\/+$/, '');
+                } catch {
+                    return '';
+                }
+            }
+            return '';
+        }
+
+        function absoluteBaseForNormalizedFolder(normalizedFolder) {
+            const norm = normalizeBookFolder(normalizedFolder);
+            if (bookFolderAbsoluteBase && norm === bookFolderPath) return bookFolderAbsoluteBase;
+            if (bookFolderAbsoluteBaseTm && norm === bookFolderPathTm) return bookFolderAbsoluteBaseTm;
+            return '';
+        }
+
         function bookPageAssetUrl(folder, pageNum) {
-            const path = `${folder}/${pageNum}.pdf`;
+            const normalized = normalizeBookFolder(folder);
+            const absBase = absoluteBaseForNormalizedFolder(normalized);
+            if (absBase) {
+                return `${absBase}/${pageNum}.pdf`;
+            }
+            const path = `${normalized}/${pageNum}.pdf`;
             if (typeof assetUrl === 'function') {
                 return assetUrl(path);
             }
