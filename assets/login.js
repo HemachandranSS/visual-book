@@ -73,6 +73,20 @@ function needsEmailVerification(user) {
 }
 
 const CONTENT_SECTIONS = ['visual', 'magazines', 'miscellaneous', 'upsc', 'philately'];
+const DEFAULT_GUEST_SECTIONS = ['visual', 'magazines', 'miscellaneous', 'upsc'];
+
+function effectiveSections(profile) {
+    if (!profile) return [];
+    if (profile.role === 'admin') return CONTENT_SECTIONS.slice();
+    const sections = Array.isArray(profile.sections) ? profile.sections : [];
+    if (sections.includes('none')) return [];
+    if (sections.includes('all')) return CONTENT_SECTIONS.slice();
+    if (profile.sectionsRestricted === true) {
+        return sections.filter((s) => CONTENT_SECTIONS.includes(s));
+    }
+    if (sections.length === 0) return DEFAULT_GUEST_SECTIONS.slice();
+    return sections.filter((s) => CONTENT_SECTIONS.includes(s));
+}
 
 function canAccessSection(profile, section) {
     if (!profile) return false;
@@ -80,20 +94,9 @@ function canAccessSection(profile, section) {
     if (profile.role === 'admin') return true;
     if (!profile.approved) return false;
     if (section === 'hub') return true;
-    const sections = Array.isArray(profile.sections) ? profile.sections : [];
-    if (sections.includes('none')) return false;
-    if (profile.sectionsRestricted === true) {
-        if (sections.includes('all')) return true;
-        if (section === 'viewers') {
-            return sections.some((s) => CONTENT_SECTIONS.includes(s) || s === 'viewers');
-        }
-        return sections.includes(section);
-    }
-    if (sections.includes('all') || sections.length === 0) return true;
-    if (section === 'viewers') {
-        return sections.some((s) => CONTENT_SECTIONS.includes(s) || s === 'viewers' || s === 'all');
-    }
-    return sections.includes(section);
+    const allowed = effectiveSections(profile);
+    if (section === 'viewers') return allowed.length > 0;
+    return allowed.includes(section);
 }
 
 function sectionForHubHref(href) {

@@ -24,7 +24,7 @@ Admins control access on **Admin** (`pages/admin_users.html`):
 |--------|---------|
 | `approved` | Set `false` to deny access |
 | `role` | `admin` = full access regardless of `sections` |
-| `sections` | Empty array or `["all"]` = full access when approved. A list such as `["visual","magazines"]` limits the user to those sections. `["none"]` blocks every content section. |
+| `sections` | Empty array = guest default: visual, magazines, miscellaneous, upsc. Philately is off until an admin grants it. `["all"]` = every section. `["none"]` blocks every content section. |
 
 Users still cannot change their own `role`, `approved`, or `sections`. Admins can update those three fields after the updated Firestore rules are published. An admin cannot remove their own admin role.
 

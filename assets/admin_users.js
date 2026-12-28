@@ -38,16 +38,19 @@
             .join(', ');
     }
 
+    const DEFAULT_GUEST_SECTIONS = ['visual', 'magazines', 'miscellaneous', 'upsc'];
+
     function currentSections(data) {
-        const sections = Array.isArray(data.sections) ? data.sections : [];
-        if (sections.includes('none')) return [];
-        if (data.sectionsRestricted === true) {
-            if (sections.includes('all')) return SECTION_OPTIONS.map((s) => s.id);
-            return sections.filter((s) => SECTION_OPTIONS.some((opt) => opt.id === s));
-        }
-        if (sections.includes('all') || sections.length === 0) {
+        if ((data.role || 'guest') === 'admin') {
             return SECTION_OPTIONS.map((s) => s.id);
         }
+        const sections = Array.isArray(data.sections) ? data.sections : [];
+        if (sections.includes('none')) return [];
+        if (sections.includes('all')) return SECTION_OPTIONS.map((s) => s.id);
+        if (data.sectionsRestricted === true) {
+            return sections.filter((s) => SECTION_OPTIONS.some((opt) => opt.id === s));
+        }
+        if (sections.length === 0) return DEFAULT_GUEST_SECTIONS.slice();
         return sections.filter((s) => SECTION_OPTIONS.some((opt) => opt.id === s));
     }
 

@@ -30,8 +30,13 @@
         if (sections.includes('none') || (data?.sectionsRestricted === true && !sections.length)) {
             return '<span class="user-profile-chip">no content sections</span>';
         }
-        if (sections.includes('all') || (!sections.length && data?.sectionsRestricted !== true)) {
+        if (sections.includes('all')) {
             return '<span class="user-profile-chip">all sections</span>';
+        }
+        if (!sections.length && data?.sectionsRestricted !== true) {
+            return ['visual', 'magazines', 'miscellaneous', 'upsc']
+                .map((s) => `<span class="user-profile-chip">${escapeHtml(s)}</span>`)
+                .join('');
         }
         return sections.map((s) => `<span class="user-profile-chip">${escapeHtml(s)}</span>`).join('');
     }
