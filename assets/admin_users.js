@@ -1,4 +1,12 @@
 (function () {
+    const SECTION_OPTIONS = [
+        { id: 'visual', label: 'Visual Books' },
+        { id: 'magazines', label: 'Magazines' },
+        { id: 'miscellaneous', label: 'Miscellaneous' },
+        { id: 'upsc', label: 'UPSC' },
+        { id: 'philately', label: 'Philately' },
+    ];
+
     function escapeHtml(text) {
         return String(text)
             .replace(/&/g, '&amp;')
@@ -19,13 +27,6 @@
         return String(value);
     }
 
-    function formatSections(sections) {
-        if (!Array.isArray(sections) || !sections.length) {
-            return 'all (empty list)';
-        }
-        return sections.join(', ');
-    }
-
     function providerLabel(user) {
         if (!user?.providerData?.length) return '—';
         return user.providerData
@@ -35,6 +36,15 @@
                 return p.providerId;
             })
             .join(', ');
+    }
+
+    function currentSections(data) {
+        const sections = Array.isArray(data.sections) ? data.sections : [];
+        if (sections.includes('none')) return [];
+        if (sections.includes('all') || sections.length === 0) {
+            return SECTION_OPTIONS.map((s) => s.id);
+        }
+        return sections.filter((s) => SECTION_OPTIONS.some((opt) => opt.id === s));
     }
 
     function renderCurrentAuthPanel(container, user) {
@@ -51,51 +61,163 @@
         `;
     }
 
-    function renderTable(root, rows) {
+    function sectionChecksHtml(userId, data) {
+        const selected = new Set(currentSections(data));
+        const allOn = selected.size === SECTION_OPTIONS.length;
+        const boxes = SECTION_OPTIONS.map(
+            (opt) => `
+            <label class="admin-section-check">
+                <input type="checkbox" data-section="${opt.id}" ${selected.has(opt.id) ? 'checked' : ''} />
+                ${escapeHtml(opt.label)}
+            </label>`
+        ).join('');
+        return `
+            <div class="admin-section-grid" data-user="${escapeHtml(userId)}">
+                <label class="admin-section-check admin-section-all">
+                    <input type="checkbox" data-section="all" ${allOn ? 'checked' : ''} />
+                    All sections
+                </label>
+                ${boxes}
+            </div>
+        `;
+    }
+
+    function renderUsers(root, rows, currentUid) {
         const sorted = rows.slice().sort((a, b) => {
             const ta = a.data.createdAt?.toDate?.() || 0;
             const tb = b.data.createdAt?.toDate?.() || 0;
             return tb - ta;
         });
 
-        const body = sorted
+        const cards = sorted
             .map(({ id, data }) => {
                 const role = data.role || 'guest';
                 const approved = data.approved === true;
-                return `<tr>
-                    <td><code>${escapeHtml(id)}</code></td>
-                    <td>${escapeHtml(data.fullName || '—')}</td>
-                    <td>${escapeHtml(data.email || '—')}</td>
-                    <td>${escapeHtml(data.phone || '—')}</td>
-                    <td>${escapeHtml(data.city || '—')}</td>
-                    <td><span class="admin-badge role-${escapeHtml(role)}">${escapeHtml(role)}</span></td>
-                    <td><span class="admin-badge approved-${approved ? 'yes' : 'no'}">${approved ? 'approved' : 'not approved'}</span></td>
-                    <td>${escapeHtml(formatSections(data.sections))}</td>
-                    <td>${escapeHtml(formatTimestamp(data.createdAt))}</td>
-                </tr>`;
+                const isSelf = id === currentUid;
+                return `<article class="admin-user-card" data-user-id="${escapeHtml(id)}">
+                    <div class="admin-user-head">
+                        <div>
+                            <h2>${escapeHtml(data.fullName || 'Unnamed user')}</h2>
+                            <p>${escapeHtml(data.email || '—')} · ${escapeHtml(data.city || 'no city')}</p>
+                            <p class="admin-user-meta"><code>${escapeHtml(id)}</code> · registered ${escapeHtml(formatTimestamp(data.createdAt))}</p>
+                        </div>
+                        <div class="admin-user-badges">
+                            <span class="admin-badge role-${escapeHtml(role)}">${escapeHtml(role)}</span>
+                            <span class="admin-badge approved-${approved ? 'yes' : 'no'}">${approved ? 'approved' : 'blocked'}</span>
+                        </div>
+                    </div>
+                    <div class="admin-user-controls">
+                        <label>Role
+                            <select data-field="role" ${isSelf ? 'disabled' : ''}>
+                                <option value="guest" ${role !== 'admin' ? 'selected' : ''}>guest</option>
+                                <option value="admin" ${role === 'admin' ? 'selected' : ''}>admin</option>
+                            </select>
+                        </label>
+                        <label class="admin-approve-toggle">
+                            <input type="checkbox" data-field="approved" ${approved ? 'checked' : ''} ${isSelf ? 'disabled' : ''} />
+                            Approved to sign in
+                        </label>
+                    </div>
+                    ${sectionChecksHtml(id, data)}
+                    <div class="admin-user-actions">
+                        <button type="button" class="admin-save-btn" data-save="${escapeHtml(id)}">Save access</button>
+                        <span class="admin-save-status" data-status="${escapeHtml(id)}"></span>
+                    </div>
+                    ${isSelf ? '<p class="admin-self-note">You cannot remove your own admin role or block yourself.</p>' : ''}
+                </article>`;
             })
             .join('');
 
         root.innerHTML = `
-            <div class="admin-users-table-wrap">
-                <table class="admin-users-table">
-                    <thead>
-                        <tr>
-                            <th>User ID</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Phone</th>
-                            <th>City</th>
-                            <th>Role</th>
-                            <th>Access</th>
-                            <th>Sections</th>
-                            <th>Registered</th>
-                        </tr>
-                    </thead>
-                    <tbody>${body || '<tr><td colspan="9">No users in Firestore.</td></tr>'}</tbody>
-                </table>
+            <div class="admin-toolbar">
+                <input type="search" id="adminUserSearch" placeholder="Search name, email, or city" />
+                <span id="adminUserCount">${sorted.length} users</span>
             </div>
+            <div class="admin-user-list">${cards || '<p>No users in Firestore.</p>'}</div>
         `;
+
+        bindAdminControls(root);
+    }
+
+    function selectedSections(card) {
+        const allBox = card.querySelector('input[data-section="all"]');
+        if (allBox?.checked) return ['all'];
+        const picked = [...card.querySelectorAll('input[data-section]')]
+            .filter((el) => el.dataset.section !== 'all' && el.checked)
+            .map((el) => el.dataset.section);
+        return picked.length ? picked : ['none'];
+    }
+
+    function bindAdminControls(root) {
+        const search = root.querySelector('#adminUserSearch');
+        const countEl = root.querySelector('#adminUserCount');
+        search?.addEventListener('input', () => {
+            const q = search.value.trim().toLowerCase();
+            let visible = 0;
+            root.querySelectorAll('.admin-user-card').forEach((card) => {
+                const text = card.textContent.toLowerCase();
+                const show = !q || text.includes(q);
+                card.hidden = !show;
+                if (show) visible += 1;
+            });
+            if (countEl) countEl.textContent = `${visible} users`;
+        });
+
+        root.querySelectorAll('.admin-user-card').forEach((card) => {
+            const allBox = card.querySelector('input[data-section="all"]');
+            const sectionBoxes = [...card.querySelectorAll('input[data-section]')].filter(
+                (el) => el.dataset.section !== 'all'
+            );
+            allBox?.addEventListener('change', () => {
+                sectionBoxes.forEach((box) => {
+                    box.checked = allBox.checked;
+                });
+            });
+            sectionBoxes.forEach((box) => {
+                box.addEventListener('change', () => {
+                    if (allBox) allBox.checked = sectionBoxes.every((el) => el.checked);
+                });
+            });
+        });
+
+        root.querySelectorAll('[data-save]').forEach((btn) => {
+            btn.addEventListener('click', () => saveUserAccess(btn.getAttribute('data-save')));
+        });
+    }
+
+    async function saveUserAccess(userId) {
+        const card = document.querySelector(`.admin-user-card[data-user-id="${CSS.escape(userId)}"]`);
+        const status = document.querySelector(`[data-status="${CSS.escape(userId)}"]`);
+        if (!card) return;
+        const role = card.querySelector('[data-field="role"]')?.value || 'guest';
+        const approved = !!card.querySelector('[data-field="approved"]')?.checked;
+        const sections = selectedSections(card);
+        if (status) status.textContent = 'Saving…';
+        try {
+            await firebase.firestore().collection('users').doc(userId).update({
+                role,
+                approved,
+                sections,
+            });
+            if (status) status.textContent = 'Saved';
+            const roleBadge = card.querySelector('.admin-badge[class*="role-"]');
+            const approvedBadge = card.querySelector('.admin-badge[class*="approved-"]');
+            if (roleBadge) {
+                roleBadge.className = `admin-badge role-${role}`;
+                roleBadge.textContent = role;
+            }
+            if (approvedBadge) {
+                approvedBadge.className = `admin-badge approved-${approved ? 'yes' : 'no'}`;
+                approvedBadge.textContent = approved ? 'approved' : 'blocked';
+            }
+        } catch (err) {
+            console.error(err);
+            if (status) {
+                status.textContent =
+                    (err.message || 'Save failed.') +
+                    ' Publish the updated Firestore rules so admins can change access.';
+            }
+        }
     }
 
     function showMessage(root, className, text) {
@@ -136,7 +258,7 @@
         try {
             const snap = await firebase.firestore().collection('users').get();
             const rows = snap.docs.map((doc) => ({ id: doc.id, data: doc.data() }));
-            renderTable(root, rows);
+            renderUsers(root, rows, authUser.uid);
         } catch (err) {
             console.error(err);
             showMessage(

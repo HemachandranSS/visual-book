@@ -26,8 +26,11 @@
     }
 
     function sectionsHtml(sections) {
-        if (!Array.isArray(sections) || !sections.length) {
-            return '<span class="user-profile-chip">all (empty list)</span>';
+        if (!Array.isArray(sections) || !sections.length || sections.includes('all')) {
+            return '<span class="user-profile-chip">all sections</span>';
+        }
+        if (sections.includes('none')) {
+            return '<span class="user-profile-chip">no content sections</span>';
         }
         return sections.map((s) => `<span class="user-profile-chip">${escapeHtml(s)}</span>`).join('');
     }
@@ -54,6 +57,9 @@
                     ${row('Email', escapeHtml(data.email || authUser.email || '—'))}
                     ${row('Phone', escapeHtml(data.phone || '—'))}
                     ${row('City', escapeHtml(data.city || '—'))}
+                    ${row('Role', escapeHtml(data.role || 'guest'))}
+                    ${row('Access', data.approved === false ? 'blocked' : 'approved')}
+                    ${row('Sections', sectionsHtml(data.sections))}
                     ${row('Member since', formatTimestamp(data.createdAt))}
                 </dl>
             </section>

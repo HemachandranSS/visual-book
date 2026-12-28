@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin — Users</title>
+    <title>Admin — Roles and sections</title>
     <link rel="stylesheet" href="../assets/login.css" />
     <link rel="stylesheet" href="../assets/admin_users.css" />
     <script src="../assets/firebase-config.js"></script>
@@ -20,11 +20,13 @@
             <a href="user_profile.html">My profile</a>
         </nav>
         <header class="admin-users-header">
-            <h1>Admin — all users</h1>
-            <p>Same Firebase sign-in as the rest of the site. Only accounts with <code>role: admin</code> can view this page.</p>
+            <h1>Admin — roles and sections</h1>
+            <p>Choose which sections each user can open. Only accounts with <code>role: admin</code> can use this page.</p>
         </header>
         <p class="admin-users-note">
-            User list comes from Firestore <code>users</code>. Auth metadata for other users is only visible in Firebase Console unless you add Cloud Functions later.
+            Empty section lists still mean full access, so existing users keep working until you save a restriction.
+            Uncheck every section to block content. Blocked accounts cannot enter the site.
+            After the first deploy, publish <code>firebase/firestore.rules</code> in Firebase Console.
         </p>
         <div id="adminAuthPanel"></div>
         <div id="adminUsersContent">

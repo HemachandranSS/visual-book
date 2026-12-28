@@ -125,9 +125,9 @@ No book links or `booksN` paths were changed—only auth assets and HTML script 
 | `assets/login.js` | Auth UI, Firestore user doc create/profile, page lock |
 | `assets/login.css` | Sign-in / sign-up overlay styles |
 | `pages/user_profile.html` | Profile page (name, email, phone, city only) |
-| `pages/admin_users.html` | **Admin only** — lists all `users` docs |
+| `pages/admin_users.html` | **Admin only** — set role, approval, and allowed sections |
 | `assets/user_profile.js` | Fetches and renders own `users/{uid}` |
-| `assets/admin_users.js` | Firestore collection query for admins |
+| `assets/admin_users.js` | Admin controls for role, approval, and sections |
 | `assets/user_profile.css` / `admin_users.css` | Page layout |
 | `firebase/firestore.rules` | Source of truth for Firestore security rules |
 | `docs/firebase-auth.md` | Short operational reference |

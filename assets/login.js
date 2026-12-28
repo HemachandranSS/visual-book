@@ -72,19 +72,49 @@ function needsEmailVerification(user) {
     return !!(user && userHasPasswordProvider(user) && !user.emailVerified);
 }
 
+const CONTENT_SECTIONS = ['visual', 'magazines', 'miscellaneous', 'upsc', 'philately'];
+
 function canAccessSection(profile, section) {
     if (!profile) return false;
     if (section === 'admin') return profile.role === 'admin';
     if (profile.role === 'admin') return true;
     if (!profile.approved) return false;
+    if (section === 'hub') return true;
     const sections = Array.isArray(profile.sections) ? profile.sections : [];
-    if (sections.includes('all')) return true;
-    if (sections.length === 0) return true;
+    if (sections.includes('none')) return false;
+    if (sections.includes('all') || sections.length === 0) return true;
     if (section === 'viewers') {
-        const contentSections = ['visual', 'magazines', 'miscellaneous', 'upsc', 'philately', 'hub', 'viewers', 'all'];
-        return sections.some((s) => contentSections.includes(s));
+        return sections.some((s) => CONTENT_SECTIONS.includes(s) || s === 'viewers' || s === 'all');
     }
     return sections.includes(section);
+}
+
+function sectionForHubHref(href) {
+    const h = String(href || '').toLowerCase();
+    if (h.includes('visual_index')) return 'visual';
+    if (h.includes('miscellaneous')) return 'miscellaneous';
+    if (h.includes('upsc')) return 'upsc';
+    if (h.includes('philately')) return 'philately';
+    if (h.includes('user_profile')) return 'hub';
+    if (
+        /digit_index|efy_index|osfy_index|vikatan_index|sportstar_index|technology_index|personal_finance|india_today|business_today|auto_today/.test(
+            h
+        )
+    ) {
+        return 'magazines';
+    }
+    return null;
+}
+
+function applyHubSectionVisibility(profile) {
+    const path = (window.location.pathname || '').toLowerCase();
+    const onHub = path.endsWith('/') || path.endsWith('/index.html') || path.endsWith('index.html');
+    if (!onHub || path.includes('/pages/')) return;
+    document.querySelectorAll('a.card[href]').forEach((card) => {
+        const section = card.getAttribute('data-section') || sectionForHubHref(card.getAttribute('href'));
+        if (!section) return;
+        card.hidden = !canAccessSection(profile, section);
+    });
 }
 
 function buildOverlayHtml() {
@@ -448,6 +478,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showOverlayMessage(overlay, errDiv, '', false);
         window.__visualBookAuthProfile = currentProfile;
         unlockUi(overlay, signOutBtn);
+        applyHubSectionVisibility(currentProfile);
         if (typeof auth !== 'undefined' && auth && auth.currentUser) {
             window.dispatchEvent(
                 new CustomEvent('visualbook-auth-ready', {

@@ -18,21 +18,21 @@ On first sign-in (or email registration), the app creates `users/{uid}` with `ap
 
 **Sign in** and **Sign up** are separate screens (link at the bottom to switch). Sign up collects full name (required), phone, city, email, and password. **Sign in with Google** is only on the sign-in screen; **Sign up with Google** requires profile fields first. New Google users from sign-in alone are prompted on **Complete profile** once.
 
-To **block** someone or limit areas, edit their document in **Firestore** (Console only):
+Admins control access on **Admin** (`pages/admin_users.html`):
 
 | Field | Meaning |
 |--------|---------|
 | `approved` | Set `false` to deny access |
 | `role` | `admin` = full access regardless of `sections` |
-| `sections` | Empty array = full access when approved. Or restrict, e.g. `["visual","magazines","upsc","philately","miscellaneous","hub"]`. Use `["all"]` for explicit full access. |
+| `sections` | Empty array or `["all"]` = full access when approved. A list such as `["visual","magazines"]` limits the user to those sections. `["none"]` blocks every content section. |
 
-Clients cannot change `role` / `approved` / `sections` after create; one **update** is allowed only to add `fullName` / `phone` / `city` when missing.
+Users still cannot change their own `role`, `approved`, or `sections`. Admins can update those three fields after the updated Firestore rules are published. An admin cannot remove their own admin role.
 
 ## Section names (pathname-based)
 
 | Section | Typical paths |
 |---------|----------------|
-| `hub` | `index.html` |
+| `hub` | `index.html` (always available to approved users) |
 | `visual` | `visual_index.html` |
 | `magazines` | India/Business Today, Digit, EFY, etc. |
 | `miscellaneous` | `miscellaneous_index.html` |
