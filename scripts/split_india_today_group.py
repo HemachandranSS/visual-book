@@ -82,6 +82,7 @@ AUTO_FILES = [
     "01112023-md-aut.pdf",
     "01112024-md-aut.pdf",
     "01112025-md-aut.pdf",
+    "01112026-md-aut.pdf",
     "01122023-md-aut.pdf",
     "01122024-md-aut.pdf",
     "01122025-md-aut.pdf",

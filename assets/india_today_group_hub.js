@@ -1,8 +1,8 @@
 const hubMagazineCounts = {
-  businessToday: 112,
-  indiaToday: 419,
-  autoToday: 42,
-  total: 573,
+  businessToday: 115,
+  indiaToday: 424,
+  autoToday: 43,
+  total: 582,
 };
 
 const label = hubMagazineCounts.total === 1 ? 'Issue' : 'Issues';

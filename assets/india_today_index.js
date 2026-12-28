@@ -422,6 +422,7 @@ const indiaTodayMagazineBooks = [
     "https://hemachandranss.github.io/books32/books/visual-books/14122026-md-hr",
     "https://hemachandranss.github.io/books32/books/visual-books/21122026-md-hr",
     "https://hemachandranss.github.io/books32/books/visual-books/28122026-md-hr",
+    "https://hemachandranss.github.io/books32/books/visual-books/04012027-md-hr",
 
 ];
 

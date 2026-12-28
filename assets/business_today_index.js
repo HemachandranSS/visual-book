@@ -113,6 +113,7 @@ const businessTodayBooks = [
     "https://hemachandranss.github.io/books13/books/visual-books/business_today_2026_September_27.pdf",
     "https://hemachandranss.github.io/books32/books/visual-books/06122026-md-hr1",
     "https://hemachandranss.github.io/books32/books/visual-books/20122026-md-hr1",
+    "https://hemachandranss.github.io/books32/books/visual-books/03012027-md-hr1",
 
 ];
 

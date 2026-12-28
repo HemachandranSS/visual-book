@@ -38,6 +38,7 @@ const autoTodayBooks = [
     "https://hemachandranss.github.io/books31/books/visual-books/01112023-md-aut",
     "https://hemachandranss.github.io/books31/books/visual-books/01112024-md-aut",
     "https://hemachandranss.github.io/books31/books/visual-books/01112025-md-aut",
+    "https://hemachandranss.github.io/books32/books/visual-books/01112026-md-aut",
     "https://hemachandranss.github.io/books31/books/visual-books/01122023-md-aut",
     "https://hemachandranss.github.io/books31/books/visual-books/01122024-md-aut",
     "https://hemachandranss.github.io/books31/books/visual-books/01122025-md-aut",
