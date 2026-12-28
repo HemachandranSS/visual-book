@@ -24,9 +24,9 @@
             <p>Choose which sections each user can open. Only accounts with <code>role: admin</code> can use this page.</p>
         </header>
         <p class="admin-users-note">
-            Empty section lists still mean full access, so existing users keep working until you save a restriction.
-            Uncheck every section to block content. Blocked accounts cannot enter the site.
-            After the first deploy, publish <code>firebase/firestore.rules</code> in Firebase Console.
+            Existing users start with every section allowed. Uncheck the sections they should not open, then click Save access.
+            After a save, that choice stays in place on reload. Uncheck every section to block content.
+            Publish the latest <code>firebase/firestore.rules</code> in Firebase Console before saving.
         </p>
         <div id="adminAuthPanel"></div>
         <div id="adminUsersContent">

@@ -82,6 +82,13 @@ function canAccessSection(profile, section) {
     if (section === 'hub') return true;
     const sections = Array.isArray(profile.sections) ? profile.sections : [];
     if (sections.includes('none')) return false;
+    if (profile.sectionsRestricted === true) {
+        if (sections.includes('all')) return true;
+        if (section === 'viewers') {
+            return sections.some((s) => CONTENT_SECTIONS.includes(s) || s === 'viewers');
+        }
+        return sections.includes(section);
+    }
     if (sections.includes('all') || sections.length === 0) return true;
     if (section === 'viewers') {
         return sections.some((s) => CONTENT_SECTIONS.includes(s) || s === 'viewers' || s === 'all');

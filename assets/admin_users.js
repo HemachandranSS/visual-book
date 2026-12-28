@@ -41,6 +41,10 @@
     function currentSections(data) {
         const sections = Array.isArray(data.sections) ? data.sections : [];
         if (sections.includes('none')) return [];
+        if (data.sectionsRestricted === true) {
+            if (sections.includes('all')) return SECTION_OPTIONS.map((s) => s.id);
+            return sections.filter((s) => SECTION_OPTIONS.some((opt) => opt.id === s));
+        }
         if (sections.includes('all') || sections.length === 0) {
             return SECTION_OPTIONS.map((s) => s.id);
         }
@@ -194,10 +198,22 @@
         const sections = selectedSections(card);
         if (status) status.textContent = 'Saving…';
         try {
-            await firebase.firestore().collection('users').doc(userId).update({
+            const ref = firebase.firestore().collection('users').doc(userId);
+            await ref.update({
                 role,
                 approved,
                 sections,
+                sectionsRestricted: true,
+            });
+            const saved = await ref.get();
+            const savedSections = currentSections(saved.data() || {});
+            const selected = new Set(savedSections);
+            card.querySelectorAll('input[data-section]').forEach((box) => {
+                if (box.dataset.section === 'all') {
+                    box.checked = selected.size === SECTION_OPTIONS.length;
+                } else {
+                    box.checked = selected.has(box.dataset.section);
+                }
             });
             if (status) status.textContent = 'Saved';
             const roleBadge = card.querySelector('.admin-badge[class*="role-"]');
@@ -224,12 +240,15 @@
         root.innerHTML = `<div class="${className}">${escapeHtml(text)}</div>`;
     }
 
+    let adminUsersLoaded = false;
+
     async function loadAdminUsers() {
         const root = document.getElementById('adminUsersContent');
         const authPanel = document.getElementById('adminAuthPanel');
         if (!root || typeof firebase === 'undefined' || !firebase.apps?.length) {
             return;
         }
+        if (adminUsersLoaded) return;
 
         const profile = window.__visualBookAuthProfile;
         const authUser = firebase.auth().currentUser;
@@ -259,6 +278,7 @@
             const snap = await firebase.firestore().collection('users').get();
             const rows = snap.docs.map((doc) => ({ id: doc.id, data: doc.data() }));
             renderUsers(root, rows, authUser.uid);
+            adminUsersLoaded = true;
         } catch (err) {
             console.error(err);
             showMessage(

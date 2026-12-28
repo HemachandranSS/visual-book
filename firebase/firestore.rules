@@ -52,9 +52,10 @@ service cloud.firestore {
       allow update: if isAdmin()
         && request.resource.data.email == resource.data.email
         && request.resource.data.diff(resource.data).affectedKeys()
-            .hasOnly(['role', 'approved', 'sections'])
+            .hasOnly(['role', 'approved', 'sections', 'sectionsRestricted'])
         && request.resource.data.role in ['admin', 'guest']
         && request.resource.data.approved is bool
+        && request.resource.data.sectionsRestricted is bool
         && validSections(request.resource.data.sections)
         && (request.auth.uid != userId || request.resource.data.role == 'admin');
 

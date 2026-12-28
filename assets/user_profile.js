@@ -25,12 +25,13 @@
             .join(', ');
     }
 
-    function sectionsHtml(sections) {
-        if (!Array.isArray(sections) || !sections.length || sections.includes('all')) {
-            return '<span class="user-profile-chip">all sections</span>';
-        }
-        if (sections.includes('none')) {
+    function sectionsHtml(data) {
+        const sections = Array.isArray(data?.sections) ? data.sections : [];
+        if (sections.includes('none') || (data?.sectionsRestricted === true && !sections.length)) {
             return '<span class="user-profile-chip">no content sections</span>';
+        }
+        if (sections.includes('all') || (!sections.length && data?.sectionsRestricted !== true)) {
+            return '<span class="user-profile-chip">all sections</span>';
         }
         return sections.map((s) => `<span class="user-profile-chip">${escapeHtml(s)}</span>`).join('');
     }
@@ -59,7 +60,7 @@
                     ${row('City', escapeHtml(data.city || '—'))}
                     ${row('Role', escapeHtml(data.role || 'guest'))}
                     ${row('Access', data.approved === false ? 'blocked' : 'approved')}
-                    ${row('Sections', sectionsHtml(data.sections))}
+                    ${row('Sections', sectionsHtml(data))}
                     ${row('Member since', formatTimestamp(data.createdAt))}
                 </dl>
             </section>
