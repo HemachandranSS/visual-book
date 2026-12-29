@@ -97,6 +97,10 @@
             flex-direction: column;
             align-items: flex-start;
             z-index: 1;
+        }
+
+        .card[hidden] {
+            display: none !important;
             animation: fadeInUp 0.8s ease-out both;
             will-change: transform, box-shadow;
         }
@@ -366,6 +370,23 @@
 
     <div class="grid">
 
+        <a href="https://hemachandranss.github.io/HemaChandran-Profile/" class="card card-profile" target="_blank"
+            rel="noopener noreferrer">
+            <div class="icon-wrapper">
+                👤
+            </div>
+            <h2>Hema Chandran Profile</h2>
+            <p>Open the personal profile and portfolio.</p>
+            <div class="card-footer">
+                Open Profile
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </div>
+        </a>
+
         <a href="pages/visual_index.html" class="card card-visual" data-section="visual">
             <div class="icon-wrapper">
                 🎨
@@ -551,23 +572,6 @@
             <p>Explore an eclectic assortment of visual publications, books, and reference guides.</p>
             <div class="card-footer">
                 Explore Hub
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-            </div>
-        </a>
-
-        <a href="https://hemachandranss.github.io/HemaChandran-Profile/" class="card card-profile" target="_blank"
-            rel="noopener noreferrer">
-            <div class="icon-wrapper">
-                👤
-            </div>
-            <h2>Hema Chandran Profile</h2>
-            <p>Open the personal profile and portfolio.</p>
-            <div class="card-footer">
-                Open Profile
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                     stroke-linejoin="round">
                     <line x1="5" y1="12" x2="19" y2="12"></line>

@@ -116,6 +116,14 @@ function sectionForHubHref(href) {
     return null;
 }
 
+function hubHomeHref() {
+    const path = window.location.pathname || '';
+    if (/\/pages\//i.test(path) || /philately-passport/i.test(path)) {
+        return '../index.html';
+    }
+    return 'index.html';
+}
+
 function applyHubSectionVisibility(profile) {
     const path = (window.location.pathname || '').toLowerCase();
     const onHub = path.endsWith('/') || path.endsWith('/index.html') || path.endsWith('index.html');
@@ -123,7 +131,9 @@ function applyHubSectionVisibility(profile) {
     document.querySelectorAll('a.card[href]').forEach((card) => {
         const section = card.getAttribute('data-section') || sectionForHubHref(card.getAttribute('href'));
         if (!section) return;
-        card.hidden = !canAccessSection(profile, section);
+        const allowed = canAccessSection(profile, section);
+        card.hidden = !allowed;
+        card.style.display = allowed ? '' : 'none';
     });
 }
 
@@ -476,13 +486,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
         if (!canAccessSection(currentProfile, pageSection)) {
-            lockUi(overlay, signOutBtn);
-            showOverlayMessage(
-                overlay,
-                errDiv,
-                `You don't have access to this section (${pageSection}).`,
-                true
-            );
+            window.location.replace(hubHomeHref());
             return;
         }
         showOverlayMessage(overlay, errDiv, '', false);

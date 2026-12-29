@@ -40,6 +40,8 @@ Users still cannot change their own `role`, `approved`, or `sections`. Admins ca
 | `philately` | `philately-passport/` |
 | `viewers` | `dual_pdf_viewer.html`, `single_pdf_viewer.html` (allowed if user has any content section or `viewers`) |
 
+Sections a user cannot open are hidden on the hub. Opening a restricted section URL sends the user back to the hub.
+
 ## Limits
 
 PDFs on `books1`, `books/books`, etc. remain **public URLs**. This gate protects the **navigation UI**, not direct PDF links.
