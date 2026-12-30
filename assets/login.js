@@ -42,6 +42,8 @@ function inferPageSection() {
     if (path.includes('philately-passport')) return 'philately';
     if (path.includes('upsc')) return 'upsc';
     if (path.includes('visual_index')) return 'visual';
+    // Textbook pages share Visual Books access, so no new Firestore section is needed.
+    if (/\/(ncert|tn_scert)_index/.test(path)) return 'visual';
     if (path.includes('kalvi_index')) return 'kalvi';
     if (path.includes('miscellaneous_index')) return 'miscellaneous';
     if (

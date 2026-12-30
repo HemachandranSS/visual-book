@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TN SCERT Textbooks</title>
+    <link rel="stylesheet" href="../assets/index.css">
+    <link rel="stylesheet" href="../assets/textbooks_index.css">
+    <link rel="stylesheet" href="../assets/login.css" />
+    <script src="../assets/firebase-config.js"></script>
+    <script src="../assets/login.js"></script>
+</head>
+
+<body data-board="tn_scert">
+    <main class="shell">
+        <p class="hub-back"><a href="../index.html">← Master Directory</a></p>
+        <section class="hero">
+            <div>
+                <h1>TN SCERT Textbooks</h1>
+                <p class="lede">Current Tamil Nadu textbooks by class, term and subject. Books open in the dual-page viewer.</p>
+            </div>
+            <div id="count" class="count" aria-live="polite"></div>
+        </section>
+        <nav id="tbClasses" class="tb-classes" aria-label="Class"></nav>
+        <div class="tb-filters">
+            <select id="tbMedium" aria-label="Medium"></select>
+            <select id="tbTerm" aria-label="Term" hidden></select>
+            <input id="tbSearch" type="search" placeholder="Search subject or book" aria-label="Search subject or book">
+        </div>
+        <div id="tbList"></div>
+        <div class="footer">PDFs open from the official <a id="tbSource" target="_blank" rel="noopener">TN SCERT catalogue</a>. Links collected on <span id="tbUpdated"></span>.</div>
+    </main>
+    <script src="../assets/textbooks_index.js"></script>
+</body>
+
+</html>
