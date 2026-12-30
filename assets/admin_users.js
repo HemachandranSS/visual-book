@@ -1,6 +1,7 @@
 (function () {
     const SECTION_OPTIONS = [
         { id: 'visual', label: 'Visual Books' },
+        { id: 'kalvi', label: 'Kalvi' },
         { id: 'magazines', label: 'Magazines' },
         { id: 'miscellaneous', label: 'Miscellaneous' },
         { id: 'upsc', label: 'UPSC' },
@@ -38,7 +39,7 @@
             .join(', ');
     }
 
-    const DEFAULT_GUEST_SECTIONS = ['visual', 'magazines', 'miscellaneous', 'upsc'];
+    const DEFAULT_GUEST_SECTIONS = ['visual', 'kalvi', 'magazines', 'miscellaneous', 'upsc'];
 
     function currentSections(data) {
         if ((data.role || 'guest') === 'admin') {

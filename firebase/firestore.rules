@@ -9,8 +9,8 @@ service cloud.firestore {
 
     function validSections(sections) {
       return sections is list
-        && sections.size() <= 8
-        && sections.hasOnly(['all', 'none', 'visual', 'magazines', 'miscellaneous', 'upsc', 'philately', 'hub']);
+        && sections.size() <= 10
+        && sections.hasOnly(['all', 'none', 'visual', 'kalvi', 'magazines', 'miscellaneous', 'upsc', 'philately', 'hub']);
     }
 
     match /users/{userId} {

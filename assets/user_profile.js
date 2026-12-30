@@ -34,7 +34,7 @@
             return '<span class="user-profile-chip">all sections</span>';
         }
         if (!sections.length && data?.sectionsRestricted !== true) {
-            return ['visual', 'magazines', 'miscellaneous', 'upsc']
+            return ['visual', 'kalvi', 'magazines', 'miscellaneous', 'upsc']
                 .map((s) => `<span class="user-profile-chip">${escapeHtml(s)}</span>`)
                 .join('');
         }

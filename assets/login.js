@@ -42,6 +42,7 @@ function inferPageSection() {
     if (path.includes('philately-passport')) return 'philately';
     if (path.includes('upsc')) return 'upsc';
     if (path.includes('visual_index')) return 'visual';
+    if (path.includes('kalvi_index')) return 'kalvi';
     if (path.includes('miscellaneous_index')) return 'miscellaneous';
     if (
         /india_today|business_today|auto_today|sportstar|vikatan|digit_index|efy_index|osfy_index|technology_index|personal_finance|india_today_group/.test(
@@ -72,8 +73,8 @@ function needsEmailVerification(user) {
     return !!(user && userHasPasswordProvider(user) && !user.emailVerified);
 }
 
-const CONTENT_SECTIONS = ['visual', 'magazines', 'miscellaneous', 'upsc', 'philately'];
-const DEFAULT_GUEST_SECTIONS = ['visual', 'magazines', 'miscellaneous', 'upsc'];
+const CONTENT_SECTIONS = ['visual', 'kalvi', 'magazines', 'miscellaneous', 'upsc', 'philately'];
+const DEFAULT_GUEST_SECTIONS = ['visual', 'kalvi', 'magazines', 'miscellaneous', 'upsc'];
 
 function effectiveSections(profile) {
     if (!profile) return [];
@@ -102,6 +103,7 @@ function canAccessSection(profile, section) {
 function sectionForHubHref(href) {
     const h = String(href || '').toLowerCase();
     if (h.includes('visual_index')) return 'visual';
+    if (h.includes('kalvi_index')) return 'kalvi';
     if (h.includes('miscellaneous')) return 'miscellaneous';
     if (h.includes('upsc')) return 'upsc';
     if (h.includes('philately')) return 'philately';
