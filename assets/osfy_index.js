@@ -217,6 +217,7 @@ const books30Files = [
 ];
 
 const books32Files = [
+  "OSFYJan2027.pdf",
   "OSFYDec2026.pdf"
 ];
 
