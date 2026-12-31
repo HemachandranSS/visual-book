@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export private YouTube playlists for the admin-only "My YT Playlist" page.
+"""Export all YouTube playlists for the admin-only "My YT Playlist" page.
 
 Usage: python3 scripts/export_my_yt_playlists.py <folder containing youtube_playlist_token.pickle>
 
@@ -51,12 +51,12 @@ def main():
             part="snippet,status,contentDetails", mine=True, maxResults=50, pageToken=page
         ).execute()
         for p in res["items"]:
-            if p["status"]["privacyStatus"] == "private":
-                playlists.append({
-                    "id": p["id"],
-                    "title": p["snippet"]["title"],
-                    "videos": p["contentDetails"]["itemCount"],
-                })
+            playlists.append({
+                "id": p["id"],
+                "title": p["snippet"]["title"],
+                "videos": p["contentDetails"]["itemCount"],
+                "privacy": p["status"]["privacyStatus"],
+            })
         page = res.get("nextPageToken")
         if not page:
             break
@@ -66,7 +66,7 @@ def main():
     iv = os.urandom(12)
     cipher = AESGCM(load_key()).encrypt(iv, payload, None)
     OUT.write_text(json.dumps({"iv": b64(iv), "data": b64(cipher)}))
-    print(f"Wrote {len(playlists)} private playlists (encrypted) to {OUT}")
+    print(f"Wrote {len(playlists)} playlists (encrypted) to {OUT}")
     print(f"Key file: {KEY_FILE}")
 
 

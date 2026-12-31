@@ -1,6 +1,6 @@
 (function () {
     const $ = (id) => document.getElementById(id);
-    const status = $('ytStatus'), list = $('ytList'), search = $('ytSearch'), form = $('ytUnlock'), keyInput = $('ytKey');
+    const status = $('ytStatus'), list = $('ytList'), search = $('ytSearch'), form = $('ytUnlock'), keyInput = $('ytKey'), privacy = $('ytPrivacy');
     const RULES_HINT = 'Publish the latest firebase/firestore.rules in the Firebase Console, then reload.';
     let ref = null, bundle = null, data = { playlists: [] };
 
@@ -16,7 +16,7 @@
         if (!raw || !Array.isArray(raw.playlists)) throw new Error('The export has no playlist list.');
         const playlists = raw.playlists
             .filter((p) => p && /^[\w-]+$/.test(String(p.id)) && p.title)
-            .map((p) => ({ id: String(p.id), title: String(p.title), videos: Number(p.videos) || 0 }));
+            .map((p) => ({ id: String(p.id), title: String(p.title), videos: Number(p.videos) || 0, privacy: String(p.privacy || 'private') }));
         if (!playlists.length) throw new Error('No playlists found in the export.');
         return { updated: String(raw.updated || ''), playlists };
     }
@@ -28,7 +28,7 @@
 
     function render() {
         const q = search.value.trim().toLowerCase();
-        const items = data.playlists.filter((p) => p.title.toLowerCase().includes(q));
+        const items = data.playlists.filter((p) => p.title.toLowerCase().includes(q) && (!privacy.value || p.privacy === privacy.value));
         $('count').textContent = plural(items.length, 'playlist');
         $('ytFooter').textContent = data.updated ? `List updated on ${data.updated}.` : '';
         const groups = new Map();
@@ -47,7 +47,7 @@
                 const a = el('a', 'card');
                 a.href = 'https://www.youtube.com/playlist?list=' + encodeURIComponent(p.id);
                 a.target = '_blank'; a.rel = 'noopener';
-                a.append(el('h3', 'card-title', p.title), el('p', 'card-meta', plural(p.videos, 'video')));
+                a.append(el('h3', 'card-title', p.title), el('p', 'card-meta', `${plural(p.videos, 'video')} · ${p.privacy[0].toUpperCase()}${p.privacy.slice(1)}`));
                 grid.append(a);
             });
             s.append(head, grid);
@@ -133,6 +133,7 @@
         }
     });
     search.addEventListener('input', render);
+    privacy.addEventListener('change', render);
     window.addEventListener('visualbook-auth-ready', load);
     load();
 })();

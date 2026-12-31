@@ -1,10 +1,10 @@
 # My YT Playlist: Setup and Usage Guide
 
-**My YT Playlist** is a page on your site that lists your private YouTube playlists. Only admins can see it.
+**My YT Playlist** is a page on your site that lists all your YouTube playlists. Only admins can see it.
 
 ## How it works
 
-1. A script on your computer reads your private playlists from YouTube.
+1. A script on your computer reads your playlists from YouTube.
 2. The script locks (encrypts) the list and saves it in the project.
 3. The page uses a secret key to unlock the list and show it.
 
@@ -63,7 +63,7 @@ cd ~/Music/visual-book
 python3 scripts/export_my_yt_playlists.py ~/Music/HemaChandran-Profile/Scripts/Python_Scripts/youtube-upload
 ```
 
-The script prints how many private playlists it saved.
+The script prints how many playlists it saved.
 
 ### Step 2: Upload the change
 
@@ -82,7 +82,7 @@ Wait a minute or two for GitHub Pages to update, then reload **My YT Playlist**.
 - School playlists are grouped by class. Everything else is under **Other playlists**.
 - Type in the search box to find a playlist.
 - Click a card to open that playlist on YouTube.
-- Public playlists are not included.
+- Each card shows whether the playlist is private, public or unlisted. Use the dropdown to filter by visibility.
 
 ## Fixing problems
 

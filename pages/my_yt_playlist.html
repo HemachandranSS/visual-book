@@ -24,7 +24,7 @@
         <section class="hero">
             <div>
                 <h1>My YT Playlist</h1>
-                <p class="lede">Your private YouTube playlists. Only admins can see this page, and playlists open when you're signed in to YouTube with the account that owns them.</p>
+                <p class="lede">All your YouTube playlists. Only admins can see this page, and private playlists open when you're signed in to YouTube with the account that owns them.</p>
             </div>
             <div id="count" class="count" aria-live="polite"></div>
         </section>
@@ -34,6 +34,7 @@
             <button class="tb-chip" type="submit">Save key</button>
         </form>
         <div class="tb-filters">
+            <select id="ytPrivacy" aria-label="Visibility"><option value="">All playlists</option><option value="private">Private</option><option value="public">Public</option><option value="unlisted">Unlisted</option></select>
             <input id="ytSearch" type="search" placeholder="Search playlists" aria-label="Search playlists">
         </div>
         <div id="ytList"></div>
