@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>My YT Playlist</title>
+    <link rel="stylesheet" href="../assets/index.css">
+    <link rel="stylesheet" href="../assets/textbooks_index.css">
+    <link rel="stylesheet" href="../assets/login.css" />
+    <style>
+        #ytUnlock[hidden] { display: none; }
+        #ytList .tb-grid { align-items: stretch; }
+        #ytStatus:empty { display: none; }
+    </style>
+    <script src="../assets/firebase-config.js"></script>
+    <script src="../assets/login.js"></script>
+</head>
+
+<body>
+    <main class="shell">
+        <p class="hub-back"><a href="../index.html">← Master Directory</a></p>
+        <section class="hero">
+            <div>
+                <h1>My YT Playlist</h1>
+                <p class="lede">Your private YouTube playlists. Only admins can see this page, and playlists open when you're signed in to YouTube with the account that owns them.</p>
+            </div>
+            <div id="count" class="count" aria-live="polite"></div>
+        </section>
+        <p id="ytStatus" class="tb-notice" role="status">Loading playlists…</p>
+        <form id="ytUnlock" class="tb-filters" hidden>
+            <input id="ytKey" type="password" placeholder="Playlist key" aria-label="Playlist key" autocomplete="off" required>
+            <button class="tb-chip" type="submit">Save key</button>
+        </form>
+        <div class="tb-filters">
+            <input id="ytSearch" type="search" placeholder="Search playlists" aria-label="Search playlists">
+        </div>
+        <div id="ytList"></div>
+        <div id="ytFooter" class="footer"></div>
+    </main>
+    <script src="../assets/my_yt_playlist.js"></script>
+</body>
+
+</html>

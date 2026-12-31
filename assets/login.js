@@ -55,7 +55,7 @@ function inferPageSection() {
     }
     if (path.includes('dual_pdf_viewer') || path.includes('single_pdf_viewer')) return 'viewers';
     if (path.includes('user_profile')) return 'hub';
-    if (path.includes('admin_users')) return 'admin';
+    if (path.includes('admin_users') || path.includes('my_yt_playlist')) return 'admin';
     return 'hub';
 }
 

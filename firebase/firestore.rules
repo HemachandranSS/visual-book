@@ -13,6 +13,11 @@ service cloud.firestore {
         && sections.hasOnly(['all', 'none', 'visual', 'kalvi', 'magazines', 'miscellaneous', 'upsc', 'philately', 'hub']);
     }
 
+    // Admin-only data, e.g. the private YouTube playlist list.
+    match /adminData/{docId} {
+      allow read, write: if isAdmin();
+    }
+
     match /users/{userId} {
       allow get: if request.auth != null && (request.auth.uid == userId || isAdmin());
       allow list: if isAdmin();
