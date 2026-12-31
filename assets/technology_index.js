@@ -77,7 +77,67 @@ const technologyBooks = [
     'https://hemachandranss.github.io/books31/books/visual-books/Industry_50_for_Smart_Healthcare_Technologies_-_Sherin_Zafar',
     'https://hemachandranss.github.io/books31/books/visual-books/mark-l-braunstein-health-informatics-on-fhir-how-hl7x27s-new-api-is-transforming-healthcare-2018-springer-international-publishing-pdf-free',
     'https://hemachandranss.github.io/books31/books/visual-books/Transforming_Healthcare_With_AI_And_IoT_-_Bal_Virdee',
-    'https://hemachandranss.github.io/books31/books/visual-books/Transforming_Healthcare_with_AI_-_Harvey_Castro_MD',
+    'https://hemachandranss.github.io/books31/books/visual-books/Transforming_Healthcare_with_AI_-_Harvey_Castro_MD',,
+    'https://hemachandranss.github.io/books32/books/visual-books/Cloud_Native_Data_Security_with_OAuth_-_Gary_Archer',
+    'https://hemachandranss.github.io/books32/books/visual-books/Keycloak_-_Identity_and_Access_Management_for_Modern_Applications_-_Stian_Thorgersen',
+    'https://hemachandranss.github.io/books33/books/visual-books/The_Modern_Guide_to_OAuth_-_Brian_Pontarelli_and_Dan_Moore',
+    'https://hemachandranss.github.io/books41/books/visual-books/Spring_Security_in_Action_2nd_Edition_-_Laurentiu_Spilca',
+    'https://hemachandranss.github.io/books32/books/visual-books/Comprehensive_Medical_Terminology_-_Carol_Schroeder',
+    'https://hemachandranss.github.io/books32/books/visual-books/ICD-10-CM_2025_The_Complete_Official_Codebook_-_American_Medical_Association',
+    'https://hemachandranss.github.io/books32/books/visual-books/Mastering_medical_coding_-_Marsha_S_Dimond',
+    'https://hemachandranss.github.io/books32/books/visual-books/Medical_Billing_n_Coding_for_Beginners_2023_-_Logan_Taylor',
+    'https://hemachandranss.github.io/books32/books/visual-books/Medical_Billing_n_Coding_For_Dummies_4th_Ed_-_Karen_Smiley',
+    'https://hemachandranss.github.io/books32/books/visual-books/Medical_Terminology_Active_Learning_Through_Case_Studies_-_Joan-Beth_Gow',
+    'https://hemachandranss.github.io/books32/books/visual-books/Medical_Terminology_Complete_4th_edition_-_Bruce_Wingerd',
+    'https://hemachandranss.github.io/books32/books/visual-books/Medical_Terminology_-_Darrell_Connolly',
+    'https://hemachandranss.github.io/books32/books/visual-books/Medical_Terminology_-_Davi-Ellen_Chabner',
+    'https://hemachandranss.github.io/books32/books/visual-books/Medical_Terminology_for_Health_Professions_9th_Edition_-_Ann_Ehrlich',
+    'https://hemachandranss.github.io/books32/books/visual-books/Medical_Terminology_-_Paula_Manuel_Bostwick',
+    'https://hemachandranss.github.io/books32/books/visual-books/Medical_Terminology_Systems_A_Body_Systems_Approach_-_Barbara_A_Gylys_Mary_Ellen_Wedding',
+    'https://hemachandranss.github.io/books32/books/visual-books/JavaScript_Nodejs_React_MongoDB_VS_Code_-_Yuko_Takahashi',
+    'https://hemachandranss.github.io/books35/books/visual-books/MongoDB_in_Action_Third_Edition_MEAP_v8_-_Arek_Borucki',
+    'https://hemachandranss.github.io/books37/books/visual-books/Neo4j_in_Action_-_Jonas_Partner',
+    'https://hemachandranss.github.io/books39/books/visual-books/PostGIS_in_action_-_Leo_S_Hsu',
+    'https://hemachandranss.github.io/books41/books/visual-books/Redis_in_Action_-_Josiah_Carlson',
+    'https://hemachandranss.github.io/books41/books/visual-books/ScyllaDB_in_Action_-_Bo_Ingram',
+    'https://hemachandranss.github.io/books41/books/visual-books/Solr_in_Action_-_Trey_Grainger_Timothy_Potter',
+    'https://hemachandranss.github.io/books33/books/visual-books/Elixir_in_Action_3rd_Edition_-_Sasa_Juric',
+    'https://hemachandranss.github.io/books33/books/visual-books/F_in_Action_-_Isaac_Abraham',
+    'https://hemachandranss.github.io/books33/books/visual-books/Go_in_Action_Second_Edition_MEAP_V5_-_Joel_Holmes',
+    'https://hemachandranss.github.io/books33/books/visual-books/gRPC_Microservices_in_Go_-_Huseyin_Babal',
+    'https://hemachandranss.github.io/books37/books/visual-books/Nim_in_Action_-_Dominik_Picheta',
+    'https://hemachandranss.github.io/books41/books/visual-books/Rust_in_Action_-_Tim_McNamara',
+    'https://hemachandranss.github.io/books33/books/visual-books/ENIAC_in_Action_-_Thomas_Haigh',
+    'https://hemachandranss.github.io/books39/books/visual-books/Quantum_Computing_for_Developers__A_Java-b_-_Johan_Vos',
+    'https://hemachandranss.github.io/books41/books/visual-books/The_Creative_Programmer_-_Wouter_Groeneveld',
+    'https://hemachandranss.github.io/books41/books/visual-books/Unity_in_Action_-_Joe_Hocking',
+    'https://hemachandranss.github.io/books33/books/visual-books/Entity_Framework_Core_in_Action_-_Jon_P_Smith',
+    'https://hemachandranss.github.io/books34/books/visual-books/Java_8_in_Action_-_Raoul-Gabriel_Urma',
+    'https://hemachandranss.github.io/books34/books/visual-books/Kotlin_in_Action_2nd_Edition_-_Sebastian_Aigner',
+    'https://hemachandranss.github.io/books34/books/visual-books/Kotlin_in_Action_-_Dmitry_Jemerov_Svetlana_Isakova',
+    'https://hemachandranss.github.io/books35/books/visual-books/Modern_Java_in_Action_-_Raoul-Gabriel_Urma',
+    'https://hemachandranss.github.io/books37/books/visual-books/NET_Maui_in_Action_-_Matt_Goldman',
+    'https://hemachandranss.github.io/books37/books/visual-books/NHibernate_in_Action_-_Pierre_Henri_Kuate',
+    'https://hemachandranss.github.io/books39/books/visual-books/Quarkus_in_Action_-_Martin_Stefanko',
+    'https://hemachandranss.github.io/books41/books/visual-books/Spring_in_action_6th_edition_-_Craig_Walls',
+    'https://hemachandranss.github.io/books41/books/visual-books/Spring_Microservices_in_Action_-_John_Carnell',
+    'https://hemachandranss.github.io/books33/books/visual-books/GCP_in_Action_A_practical_guide_-_Raymond_Blum',
+    'https://hemachandranss.github.io/books33/books/visual-books/Google_Anthos_in_Action_-_Antonio_Gulli',
+    'https://hemachandranss.github.io/books34/books/visual-books/Kafka_Streams_in_Action_2nd_Ed_-_Bill_Bejeck',
+    'https://hemachandranss.github.io/books34/books/visual-books/Kubernetes_in_Action_2nd_Edition_MEAP_v16_-_Marko_Luksa',
+    'https://hemachandranss.github.io/books35/books/visual-books/Microsoft_Azure_in_Action_-_Lars_Klint',
+    'https://hemachandranss.github.io/books39/books/visual-books/Podman_in_Action_-_Daniel_Walsh',
+    'https://hemachandranss.github.io/books34/books/visual-books/Linear_Algebra_in_Action_-_Harry_Dym',
+    'https://hemachandranss.github.io/books35/books/visual-books/MERN_Stack_Web_Development_For_Beginners_-_Nathan_Sebhastian',
+    'https://hemachandranss.github.io/books35/books/visual-books/Modern_Full-Stack_React_Projects_-_Daniel_Bugl',
+    'https://hemachandranss.github.io/books37/books/visual-books/Nodejs_Design_Patterns_-_Mario_Casciaro',
+    'https://hemachandranss.github.io/books37/books/visual-books/Nodejs_in_Practice_-_Alex_R_Young',
+    'https://hemachandranss.github.io/books39/books/visual-books/ReactJS_Absolute_Beginners_A_Complete_Guide_-_Kavi_Shila',
+    'https://hemachandranss.github.io/books39/books/visual-books/Reactjs_in_Action_Building_Modern_Web_-_Anderson_Rogerio',
+    'https://hemachandranss.github.io/books40/books/visual-books/React_Quickly_2nd_Edition_-_Morten_Barklund',
+    'https://hemachandranss.github.io/books41/books/visual-books/Svelte_and_Sapper_in_Action_-_Mark_Volkmann',
+    'https://hemachandranss.github.io/books41/books/visual-books/The_Road_to_React_The_Reactjs_19_with_Hooks_in_JavaScript_Book_2025_Edition_-_Robin_Wieruch',
+    'https://hemachandranss.github.io/books41/books/visual-books/Software_Exploitation_in_Action_-_Luke_Kaur'
 ];
 
 const normalizeBookPath = (value) => {
@@ -125,19 +185,19 @@ const phpCountEl = document.getElementById('phpCount');
 if (phpCountEl) phpCountEl.textContent = '6 Books';
 
 const cloudCountEl = document.getElementById('cloudCount');
-if (cloudCountEl) cloudCountEl.textContent = '4 Books';
+if (cloudCountEl) cloudCountEl.textContent = '10 Books';
 
 const jsCountEl = document.getElementById('jsCount');
-if (jsCountEl) jsCountEl.textContent = '4 Books';
+if (jsCountEl) jsCountEl.textContent = '14 Books';
 
 const javaCountEl = document.getElementById('javaCount');
-if (javaCountEl) javaCountEl.textContent = '3 Books';
+if (javaCountEl) javaCountEl.textContent = '13 Books';
 
 const languagesCountEl = document.getElementById('languagesCount');
-if (languagesCountEl) languagesCountEl.textContent = '2 Books';
+if (languagesCountEl) languagesCountEl.textContent = '8 Books';
 
 const databasesCountEl = document.getElementById('databasesCount');
-if (databasesCountEl) databasesCountEl.textContent = '3 Books';
+if (databasesCountEl) databasesCountEl.textContent = '9 Books';
 
 const aiCountEl = document.getElementById('aiCount');
 if (aiCountEl) aiCountEl.textContent = '6 Books';
@@ -146,16 +206,16 @@ const testingCountEl = document.getElementById('testingCount');
 if (testingCountEl) testingCountEl.textContent = '3 Books';
 
 const securityCountEl = document.getElementById('securityCount');
-if (securityCountEl) securityCountEl.textContent = '2 Books';
+if (securityCountEl) securityCountEl.textContent = '7 Books';
 
 const mathCountEl = document.getElementById('mathCount');
-if (mathCountEl) mathCountEl.textContent = '2 Books';
+if (mathCountEl) mathCountEl.textContent = '3 Books';
 
 const computingCountEl = document.getElementById('computingCount');
-if (computingCountEl) computingCountEl.textContent = '3 Books';
+if (computingCountEl) computingCountEl.textContent = '7 Books';
 
 const healthcareCountEl = document.getElementById('healthcareCount');
-if (healthcareCountEl) healthcareCountEl.textContent = '13 Books';
+if (healthcareCountEl) healthcareCountEl.textContent = '25 Books';
 
 // Show the "no books" empty state when the list is empty,
 // and hide the grid.

@@ -1,0 +1,6 @@
+Neo4j_in_Action_-_Jonas_Partner
+NET_Maui_in_Action_-_Matt_Goldman
+NHibernate_in_Action_-_Pierre_Henri_Kuate
+Nim_in_Action_-_Dominik_Picheta
+Nodejs_Design_Patterns_-_Mario_Casciaro
+Nodejs_in_Practice_-_Alex_R_Young

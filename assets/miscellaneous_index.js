@@ -550,13 +550,13 @@ const economicsCountEl = document.getElementById('economicsCount');
 if (economicsCountEl) economicsCountEl.textContent = `10 Books`;
 
 const historyCountEl = document.getElementById('historyCount');
-if (historyCountEl) historyCountEl.textContent = `56 Books`;
+if (historyCountEl) historyCountEl.textContent = `64 Books`;
 
 const biographiesCountEl = document.getElementById('biographiesCount');
 if (biographiesCountEl) biographiesCountEl.textContent = `36 Books`;
 
 const generalCountEl = document.getElementById('generalCount');
-if (generalCountEl) generalCountEl.textContent = `15 Books`;
+if (generalCountEl) generalCountEl.textContent = `17 Books`;
 
 const comicsCountEl = document.getElementById('comicsCount');
 if (comicsCountEl) comicsCountEl.textContent = `9 Books`;
@@ -576,3 +576,6 @@ if (bookCount === 0) {
     if (emptyState) emptyState.style.display = 'none';
     if (visualGrid) visualGrid.style.display = '';
 }
+
+const businessCountEl = document.getElementById('businessCount');
+if (businessCountEl) businessCountEl.textContent = `10 Books`;

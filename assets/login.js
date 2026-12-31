@@ -47,7 +47,7 @@ function inferPageSection() {
     if (path.includes('kalvi_index')) return 'kalvi';
     if (path.includes('miscellaneous_index')) return 'miscellaneous';
     if (
-        /india_today|business_today|auto_today|sportstar|vikatan|digit_index|efy_index|osfy_index|technology_index|personal_finance|india_today_group/.test(
+        /india_today|business_today|auto_today|sportstar|vikatan|digit_index|efy_index|osfy_index|technology_index|ai_index|personal_finance|india_today_group/.test(
             path
         )
     ) {
@@ -111,7 +111,7 @@ function sectionForHubHref(href) {
     if (h.includes('philately')) return 'philately';
     if (h.includes('user_profile')) return 'hub';
     if (
-        /digit_index|efy_index|osfy_index|vikatan_index|sportstar_index|technology_index|personal_finance|india_today|business_today|auto_today/.test(
+        /digit_index|efy_index|osfy_index|vikatan_index|sportstar_index|technology_index|ai_index|personal_finance|india_today|business_today|auto_today/.test(
             h
         )
     ) {
