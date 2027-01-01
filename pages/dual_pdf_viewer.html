@@ -98,6 +98,8 @@
         let bookTotalPagesResolved = false;
         let bookFolderPathTm = '';
         let bookPageBuffersTm = [];
+        let bookFullDocEm = null;
+        let bookFullDocTm = null;
         let bookHasMoreTm = true;
         let bookTotalPagesResolvedTm = false;
         let emTotalPages = 0;
@@ -410,8 +412,15 @@
                 bookFolderAbsoluteBase = absoluteBookBaseFromParam(folder);
                 const normalizedFolder = normalizeBookFolder(folder);
                 bookFolderPath = normalizedFolder;
+                const fullPdfUrl = await findFullBookPdfUrl(normalizedFolder);
+                if (fullPdfUrl) {
+                    subtitle.textContent = `${titleize(normalizedFolder)} · full book PDF`;
+                    await loadPdfFromUrl(fullPdfUrl);
+                    return;
+                }
                 bookPages = [];
                 bookPageBuffers = [];
+                bookFullDocEm = null;
                 bookHasMore = true;
                 bookTotalPagesResolved = false;
                 pdfDoc = null;
@@ -427,7 +436,7 @@
                 updateNavigationButtons();
             } catch (error) {
                 console.error('Error loading book folder:', error);
-                alert('Could not load the book folder. Make sure it contains 1.pdf, 2.pdf, and so on.');
+                alert('Could not load the book folder. Make sure it contains 1.pdf, 2.pdf, and so on, or book.pdf.');
                 hideLoading();
             }
         }
@@ -442,12 +451,14 @@
                 bookPages = [];
                 bookPageBuffers = [];
                 bookPageBuffersTm = [];
-                bookHasMore = true;
-                bookHasMoreTm = true;
-                bookTotalPagesResolved = false;
-                bookTotalPagesResolvedTm = false;
-                emTotalPages = 0;
-                tmTotalPages = 0;
+                bookFullDocEm = await loadFullBookDocIfPresent(bookFolderPath);
+                bookFullDocTm = await loadFullBookDocIfPresent(bookFolderPathTm);
+                bookHasMore = !bookFullDocEm;
+                bookHasMoreTm = !bookFullDocTm;
+                bookTotalPagesResolved = Boolean(bookFullDocEm);
+                bookTotalPagesResolvedTm = Boolean(bookFullDocTm);
+                emTotalPages = bookFullDocEm ? bookFullDocEm.numPages : 0;
+                tmTotalPages = bookFullDocTm ? bookFullDocTm.numPages : 0;
                 pdfDoc = null;
                 hasZoomed = false;
                 pageRotation = 0;
@@ -456,8 +467,9 @@
                 hideLoading();
                 subtitle.textContent = `${titleize(bookFolderPath)} ↔ ${titleize(bookFolderPathTm)}`;
                 pageInfo.textContent = 'Page 1';
-                countBookPagesInBackground(bookFolderPath, 'em');
-                countBookPagesInBackground(bookFolderPathTm, 'tm');
+                if (!bookFullDocEm) countBookPagesInBackground(bookFolderPath, 'em');
+                if (!bookFullDocTm) countBookPagesInBackground(bookFolderPathTm, 'tm');
+                if (bookFullDocEm || bookFullDocTm) syncBilingualTotalPages();
                 renderBilingualPairPages();
                 updateNavigationButtons();
             } catch (error) {
@@ -544,6 +556,12 @@
         }
 
         async function renderBookPageForFolder(folder, pageNum, position, targetContainer, buffers, side) {
+            const fullDoc = side === 'tm' ? bookFullDocTm : bookFullDocEm;
+            if (fullDoc) {
+                if (pageNum < 1 || pageNum > fullDoc.numPages) return;
+                await renderPageFromDoc(fullDoc, pageNum, position, targetContainer);
+                return;
+            }
             const buffer = await getBookPageBufferForFolder(folder, pageNum, buffers, side);
             if (!buffer) return;
             await renderPdfBuffer(buffer, position, targetContainer);
@@ -651,7 +669,7 @@
         }
 
         function prefetchNextBookSpread() {
-            if (!bookMode || bilingualPairMode || !bookHasMore) return;
+            if (!bookMode || bilingualPairMode || !bookHasMore || bookFullDocEm) return;
 
             const nextPage = currentPage === 1 ? 2 : currentPage + 2;
             if (nextPage <= 0 || bookPageBuffers[nextPage - 1]) return;
@@ -667,9 +685,35 @@
             if (!bilingualPairMode) return;
             const nextPage = currentPage + 1;
             setTimeout(() => {
-                getBookPageBufferForFolder(bookFolderPath, nextPage, bookPageBuffers, 'em').catch(() => {});
-                getBookPageBufferForFolder(bookFolderPathTm, nextPage, bookPageBuffersTm, 'tm').catch(() => {});
+                if (!bookFullDocEm) {
+                    getBookPageBufferForFolder(bookFolderPath, nextPage, bookPageBuffers, 'em').catch(() => {});
+                }
+                if (!bookFullDocTm) {
+                    getBookPageBufferForFolder(bookFolderPathTm, nextPage, bookPageBuffersTm, 'tm').catch(() => {});
+                }
             }, 0);
+        }
+
+        async function renderPageFromDoc(doc, pageNum, position, targetContainer) {
+            try {
+                const page = await doc.getPage(pageNum);
+                const viewport = page.getViewport({ scale, rotation: pageRotation });
+
+                const canvas = document.createElement('canvas');
+                const context = canvas.getContext('2d');
+                canvas.height = viewport.height;
+                canvas.width = viewport.width;
+                canvas.className = 'page-canvas';
+
+                const wrapper = document.createElement('div');
+                wrapper.className = `page-wrapper ${position === 'single' ? 'single-page' : ''}`;
+                wrapper.appendChild(canvas);
+                (targetContainer || pagesContainer).appendChild(wrapper);
+
+                await page.render({ canvasContext: context, viewport }).promise;
+            } catch (error) {
+                console.error(`Error rendering page ${pageNum}:`, error);
+            }
         }
 
         async function renderPdfBuffer(arrayBuffer, position, targetContainer) {
@@ -1142,17 +1186,68 @@
             return '';
         }
 
-        function bookPageAssetUrl(folder, pageNum) {
+        function bookFolderAssetUrl(folder, fileName) {
             const normalized = normalizeBookFolder(folder);
             const absBase = absoluteBaseForNormalizedFolder(normalized);
             if (absBase) {
-                return `${absBase}/${pageNum}.pdf`;
+                return `${absBase}/${fileName}`;
             }
-            const path = `${normalized}/${pageNum}.pdf`;
+            const path = `${normalized}/${fileName}`;
             if (typeof assetUrl === 'function') {
                 return assetUrl(path);
             }
             return new URL(path.replace(/^\/+/, ''), window.location.origin + '/').toString();
+        }
+
+        function bookPageAssetUrl(folder, pageNum) {
+            return bookFolderAssetUrl(folder, `${pageNum}.pdf`);
+        }
+
+        async function pdfUrlExists(url) {
+            try {
+                const head = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+                if (head.ok) return true;
+            } catch {
+                // Fall through to GET when HEAD is blocked.
+            }
+            try {
+                const response = await fetch(url, { method: 'GET', cache: 'no-store' });
+                if (response.body) response.body.cancel();
+                return response.ok;
+            } catch {
+                return false;
+            }
+        }
+
+        async function findFullBookPdfUrl(folder) {
+            const page1Url = bookPageAssetUrl(folder, 1);
+            if (await pdfUrlExists(page1Url)) return '';
+
+            const stem = normalizeBookFolder(folder).split('/').filter(Boolean).pop() || '';
+            const candidates = ['book.pdf'];
+            if (stem) candidates.push(`${stem}.pdf`);
+
+            for (const fileName of candidates) {
+                const url = bookFolderAssetUrl(folder, fileName);
+                if (await pdfUrlExists(url)) return url;
+            }
+            return '';
+        }
+
+        async function loadFullBookDocIfPresent(folder) {
+            const url = await findFullBookPdfUrl(folder);
+            if (!url) return null;
+            const response = await fetch(url);
+            if (!response.ok) return null;
+            const arrayBuffer = await response.arrayBuffer();
+            return pdfjsLib.getDocument({
+                data: new Uint8Array(arrayBuffer),
+                stopAtErrors: false,
+                isOffscreenCanvasSupported: false,
+                isImageDecoderSupported: false,
+                isEvalSupported: false,
+                useWorkerFetch: false
+            }).promise;
         }
 
         function normalizeBookFolder(folder) {

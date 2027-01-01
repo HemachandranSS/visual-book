@@ -499,8 +499,16 @@ const miscellaneousBooks = [
     // 12th Standard – Textiles (books21)
     "12th_Std_Textiles_&_Dress_Designing_EM_optimised.pdf",
     "12th_Std_Textiles_&_Dress_Designing_TM_optimised.pdf",
-    "12th Std Textiles & Dress Designing Tamil Medium.pdf"
+    "12th Std Textiles & Dress Designing Tamil Medium.pdf",
 
+    'https://hemachandranss.github.io/books44/books/visual-books/Encyclopedia_of_Electronic_Components_Volu_-_Charles_Platt',
+    'https://hemachandranss.github.io/books44/books/visual-books/Encyclopedia_of_electronic_components_volume_2_-_Charles_Platt',
+    'https://hemachandranss.github.io/books44/books/visual-books/Encyclopedia_of_electronic_components_volume_3_-_Charles_platt',
+    'https://hemachandranss.github.io/books44/books/visual-books/Garbage_World_-_Charles_Platt',
+    'https://hemachandranss.github.io/books44/books/visual-books/Make_Electronics_Learning_Through_Discovery_-_Charles_Platt',
+    'https://hemachandranss.github.io/books44/books/visual-books/Make_Electronics_Learning_by_Discovery_3E_-_Charles_Platt',
+    'https://hemachandranss.github.io/books44/books/visual-books/The_Gas_-_Charles_Platt',
+    'https://hemachandranss.github.io/books44/books/visual-books/The_Silicon_Man_-_Charles_Platt',
 ];
 
 const normalizeBookPath = (value) => {

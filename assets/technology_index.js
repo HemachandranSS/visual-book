@@ -137,7 +137,15 @@ const technologyBooks = [
     'https://hemachandranss.github.io/books40/books/visual-books/React_Quickly_2nd_Edition_-_Morten_Barklund',
     'https://hemachandranss.github.io/books41/books/visual-books/Svelte_and_Sapper_in_Action_-_Mark_Volkmann',
     'https://hemachandranss.github.io/books41/books/visual-books/The_Road_to_React_The_Reactjs_19_with_Hooks_in_JavaScript_Book_2025_Edition_-_Robin_Wieruch',
-    'https://hemachandranss.github.io/books41/books/visual-books/Software_Exploitation_in_Action_-_Luke_Kaur'
+    'https://hemachandranss.github.io/books41/books/visual-books/Software_Exploitation_in_Action_-_Luke_Kaur',
+    'https://hemachandranss.github.io/books44/books/visual-books/Web_Automation_with_Playwright_and_Python_-_Kailash_Pathak',
+    'https://hemachandranss.github.io/books44/books/visual-books/API_Design_Patterns_-_JJ_Geewax',
+    'https://hemachandranss.github.io/books44/books/visual-books/NoOps_How_AI_Agents_Are_Reinventing_DevOps_-_Roman_Vorel',
+    'https://hemachandranss.github.io/books44/books/visual-books/Operational_AI_with_Docker_-_Ajeet_Singh_Raina',
+    'https://hemachandranss.github.io/books44/books/visual-books/SRE_with_AIOps_-_Sunny_Behl',
+    'https://hemachandranss.github.io/books44/books/visual-books/Modern_Software_Engineering_with_Codex_-_Derrick_M_Newman',
+    'https://hemachandranss.github.io/books41/books/visual-books/101_Claude_Code_Tips_-_Muminjon_Abduraimov_Pablo_Farias',
+    'https://hemachandranss.github.io/books44/books/visual-books/Vibe_Coding_with_Cursor_Windsurf_and_Lovable_-_Greg_Lim',
 ];
 
 const normalizeBookPath = (value) => {
@@ -185,10 +193,10 @@ const phpCountEl = document.getElementById('phpCount');
 if (phpCountEl) phpCountEl.textContent = '6 Books';
 
 const cloudCountEl = document.getElementById('cloudCount');
-if (cloudCountEl) cloudCountEl.textContent = '10 Books';
+if (cloudCountEl) cloudCountEl.textContent = '13 Books';
 
 const jsCountEl = document.getElementById('jsCount');
-if (jsCountEl) jsCountEl.textContent = '14 Books';
+if (jsCountEl) jsCountEl.textContent = '15 Books';
 
 const javaCountEl = document.getElementById('javaCount');
 if (javaCountEl) javaCountEl.textContent = '13 Books';
@@ -203,16 +211,16 @@ const aiCountEl = document.getElementById('aiCount');
 if (aiCountEl) aiCountEl.textContent = '6 Books';
 
 const testingCountEl = document.getElementById('testingCount');
-if (testingCountEl) testingCountEl.textContent = '3 Books';
+if (testingCountEl) testingCountEl.textContent = '4 Books';
 
 const securityCountEl = document.getElementById('securityCount');
-if (securityCountEl) securityCountEl.textContent = '7 Books';
+if (securityCountEl) securityCountEl.textContent = '8 Books';
 
 const mathCountEl = document.getElementById('mathCount');
 if (mathCountEl) mathCountEl.textContent = '3 Books';
 
 const computingCountEl = document.getElementById('computingCount');
-if (computingCountEl) computingCountEl.textContent = '7 Books';
+if (computingCountEl) computingCountEl.textContent = '9 Books';
 
 const healthcareCountEl = document.getElementById('healthcareCount');
 if (healthcareCountEl) healthcareCountEl.textContent = '25 Books';

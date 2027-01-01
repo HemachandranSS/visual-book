@@ -374,6 +374,12 @@
             try {
                 const normalizedFolder = normalizeBookFolder(folder);
                 bookFolderPath = normalizedFolder;
+                const fullPdfUrl = await findFullBookPdfUrl(normalizedFolder);
+                if (fullPdfUrl) {
+                    subtitle.textContent = `${titleize(normalizedFolder)} · full book PDF`;
+                    await loadPdfFromUrl(fullPdfUrl);
+                    return;
+                }
                 bookPages = [];
                 bookPageBuffers = [];
                 bookHasMore = true;
@@ -391,7 +397,7 @@
                 updateNavigationButtons();
             } catch (error) {
                 console.error('Error loading book folder:', error);
-                alert('Could not load the book folder. Make sure it contains 1.pdf, 2.pdf, and so on.');
+                alert('Could not load the book folder. Make sure it contains 1.pdf, 2.pdf, and so on, or book.pdf.');
                 hideLoading();
             }
         }
@@ -851,6 +857,41 @@
                 }
             }
             return raw.replace(/\/+$/, '');
+        }
+
+        function bookFolderAssetUrl(folder, fileName) {
+            return new URL(`${normalizeBookFolder(folder)}/${fileName}`, window.location.origin + '/').toString();
+        }
+
+        async function pdfUrlExists(url) {
+            try {
+                const head = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+                if (head.ok) return true;
+            } catch {
+                // Fall through to GET when HEAD is blocked.
+            }
+            try {
+                const response = await fetch(url, { method: 'GET', cache: 'no-store' });
+                if (response.body) response.body.cancel();
+                return response.ok;
+            } catch {
+                return false;
+            }
+        }
+
+        async function findFullBookPdfUrl(folder) {
+            const page1Url = bookFolderAssetUrl(folder, '1.pdf');
+            if (await pdfUrlExists(page1Url)) return '';
+
+            const stem = normalizeBookFolder(folder).split('/').filter(Boolean).pop() || '';
+            const candidates = ['book.pdf'];
+            if (stem) candidates.push(`${stem}.pdf`);
+
+            for (const fileName of candidates) {
+                const url = bookFolderAssetUrl(folder, fileName);
+                if (await pdfUrlExists(url)) return url;
+            }
+            return '';
         }
     </script>
 </body>
