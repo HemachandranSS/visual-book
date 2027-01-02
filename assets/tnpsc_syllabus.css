@@ -492,3 +492,85 @@
 .official-pyq-list a {
     color: var(--accent);
 }
+
+/* Recommended books */
+.books-standard {
+    margin: 0 0 12px;
+    color: var(--accent);
+    font-size: 1.05rem;
+}
+
+.books-disclaimer {
+    margin-bottom: 22px;
+}
+
+.books-category {
+    margin-bottom: 28px;
+}
+
+.books-cat-title {
+    margin: 0 0 6px;
+    font-size: 1.2rem;
+}
+
+.books-cat-blurb {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.55;
+}
+
+.books-grid {
+    display: grid;
+    gap: 12px;
+}
+
+@media (min-width: 700px) {
+    .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.book-card {
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--panel-border);
+}
+
+.book-role {
+    margin: 0 0 6px;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fbbf24;
+}
+
+.book-title {
+    margin: 0 0 6px;
+    font-size: 1.02rem;
+    line-height: 1.4;
+}
+
+.book-meta {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.book-notes,
+.book-covers {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text);
+}
+
+.book-link-row {
+    margin-top: 10px;
+}
+
+.book-link-row a {
+    color: var(--accent);
+    font-size: 0.88rem;
+}

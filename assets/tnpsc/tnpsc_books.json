@@ -1,0 +1,727 @@
+{
+  "updated": "2027-01-02",
+  "disclaimer": "Curated from commonly used TNPSC prep lists and publisher catalogs. Verify edition against your notification year; Samacheer/NCERT syllabi change — match the books to the scheme on your group syllabus page.",
+  "localIndexes": {
+    "samacheer": "tn_scert_index.html",
+    "ncert": "ncert_index.html"
+  },
+  "groups": {
+    "group1": {
+      "label": "Group 1",
+      "standard": "Degree · Prelims, Mains, Interview",
+      "categories": [
+        {
+          "id": "foundation",
+          "title": "Foundation (highest ROI)",
+          "blurb": "Most marks trace back to school books — read before buying many coaching guides.",
+          "books": [
+            {
+              "title": "Samacheer Kalvi — Social Science & Science (Classes 6–12)",
+              "author": "Tamil Nadu Textbook and Educational Services Corporation",
+              "publisher": "TN SCERT / Samacheer",
+              "role": "essential",
+              "notes": "Primary source for TN-specific GS, especially Units V–VI. Use the syllabus tree to map chapters.",
+              "localHref": "tn_scert_index.html",
+              "covers": ["prelims", "mains"]
+            },
+            {
+              "title": "NCERT — Social Science & Science (Classes 6–12)",
+              "author": "NCERT",
+              "publisher": "NCERT",
+              "role": "essential",
+              "notes": "Strong national context for history, geography, polity basics, and science fundamentals.",
+              "localHref": "ncert_index.html",
+              "covers": ["prelims", "mains"]
+            },
+            {
+              "title": "NCERT — Political Science & Economics (Classes 9–12)",
+              "author": "NCERT",
+              "publisher": "NCERT",
+              "role": "strong-alt",
+              "notes": "Fills gaps for economy and polity at graduation-linked depth.",
+              "localHref": "ncert_index.html",
+              "covers": ["prelims", "mains"]
+            }
+          ]
+        },
+        {
+          "id": "polity",
+          "title": "Indian Polity (Unit IV · heavy weight)",
+          "books": [
+            {
+              "title": "Indian Polity",
+              "author": "M. Laxmikanth",
+              "publisher": "McGraw Hill / Orient BlackSwan",
+              "role": "essential",
+              "notes": "Default reference for prelims and mains; pair with TN board Civics/Political Science.",
+              "covers": ["prelims", "mains"]
+            },
+            {
+              "title": "Samacheer Civics + Political Science (Classes 9, 11–12)",
+              "author": "TN State Board",
+              "publisher": "Samacheer Kalvi",
+              "role": "essential",
+              "notes": "Local bodies, TN administration, and state-angle questions often map here more than Laxmikanth alone.",
+              "localHref": "tn_scert_index.html",
+              "covers": ["prelims", "mains"]
+            },
+            {
+              "title": "Know Your State — Tamil Nadu",
+              "author": "Arihant Experts",
+              "publisher": "Arihant",
+              "role": "strong-alt",
+              "notes": "Compact TN facts booklet for quick revision between prelims and interview."
+            }
+          ]
+        },
+        {
+          "id": "history",
+          "title": "History, culture & national movement",
+          "books": [
+            {
+              "title": "A Brief History of Modern India",
+              "author": "Rajiv Ahir",
+              "publisher": "Spectrum / Blackswan",
+              "role": "essential",
+              "notes": "Exam-oriented modern India for prelims timelines and facts."
+            },
+            {
+              "title": "India's Struggle for Independence",
+              "author": "Bipan Chandra",
+              "publisher": "Penguin / Orient BlackSwan",
+              "role": "mains-depth",
+              "notes": "For mains narrative answers and analytical depth on the freedom struggle."
+            },
+            {
+              "title": "History of Modern India",
+              "author": "Bipan Chandra",
+              "publisher": "Orient BlackSwan",
+              "role": "strong-alt",
+              "notes": "Alternative modern India text if you prefer chapter-style university prose over Spectrum."
+            },
+            {
+              "title": "Tamizhaga Varalaru (Tamil Nadu history)",
+              "author": "Dr. J. Dharmarajan",
+              "publisher": "Tensy / Tamil Nadu history specialists",
+              "role": "strong-alt",
+              "notes": "Widely used for TN heritage Unit VI and mains social themes; Tamil medium classic."
+            },
+            {
+              "title": "TNPSC Tamil Nadu History (Q&A revision)",
+              "author": "Sura College of Competition",
+              "publisher": "Sura Books",
+              "role": "revision",
+              "notes": "Chapter-wise questions after Samacheer TN history units — not a substitute for textbooks."
+            }
+          ]
+        },
+        {
+          "id": "geography",
+          "title": "Geography & environment",
+          "books": [
+            {
+              "title": "Certificate Physical and Human Geography",
+              "author": "Goh Cheng Leong",
+              "publisher": "Oxford University Press",
+              "role": "essential",
+              "notes": "Physical geography concepts for prelims; pair with NCERT India: Physical Environment."
+            },
+            {
+              "title": "India: Physical Environment (+ Fundamentals of Human Geography)",
+              "author": "NCERT",
+              "publisher": "NCERT Class 11–12",
+              "role": "essential",
+              "notes": "India-centric maps, climate, resources — matches prelims Unit II.",
+              "localHref": "ncert_index.html"
+            },
+            {
+              "title": "Environment & ecology (select chapters)",
+              "author": "Shankar IAS / NCERT Biology units",
+              "publisher": "Various",
+              "role": "strong-alt",
+              "notes": "Use for biodiversity, pollution, climate change hooks in mains GS III."
+            }
+          ]
+        },
+        {
+          "id": "economy",
+          "title": "Indian economy & TN development",
+          "books": [
+            {
+              "title": "Indian Economy",
+              "author": "Ramesh Singh",
+              "publisher": "McGraw Hill",
+              "role": "essential",
+              "notes": "Macro basics, planning, banking, sectors — core for Unit V."
+            },
+            {
+              "title": "Samacheer Economics (Classes 11–12)",
+              "author": "TN State Board",
+              "publisher": "Samacheer Kalvi",
+              "role": "essential",
+              "notes": "TN schemes, state economy angles, and textbook-style MCQs.",
+              "localHref": "tn_scert_index.html"
+            },
+            {
+              "title": "TNPSC Economics (objective practice)",
+              "author": "V.V.K. Subburaj / Sura editorial",
+              "publisher": "Sura Books",
+              "role": "revision",
+              "notes": "MCQ banks after concepts are clear from Ramesh Singh + board books."
+            }
+          ]
+        },
+        {
+          "id": "science",
+          "title": "General science",
+          "books": [
+            {
+              "title": "Samacheer Science (Classes 6–12)",
+              "author": "TN State Board",
+              "publisher": "Samacheer Kalvi",
+              "role": "essential",
+              "localHref": "tn_scert_index.html"
+            },
+            {
+              "title": "Lucent's General Science",
+              "author": "Lucent editorial",
+              "publisher": "Lucent Publications",
+              "role": "revision",
+              "notes": "One-pass revision for physics/chemistry/biology facts."
+            },
+            {
+              "title": "NCERT Science (Classes 6–10 core, 11–12 selected)",
+              "author": "NCERT",
+              "publisher": "NCERT",
+              "role": "strong-alt",
+              "localHref": "ncert_index.html"
+            }
+          ]
+        },
+        {
+          "id": "aptitude",
+          "title": "Aptitude & mental ability (25 Q)",
+          "books": [
+            {
+              "title": "Quantitative Aptitude",
+              "author": "R.S. Aggarwal",
+              "publisher": "S. Chand",
+              "role": "essential"
+            },
+            {
+              "title": "A Modern Approach to Verbal & Non-Verbal Reasoning",
+              "author": "R.S. Aggarwal",
+              "publisher": "S. Chand",
+              "role": "essential"
+            },
+            {
+              "title": "TNPSC Group 1 — GS, Aptitude & Mental Ability (combined guide)",
+              "author": "V.V.K. Subburaj",
+              "publisher": "Sura College of Competition",
+              "role": "strong-alt",
+              "notes": "TNPSC-pattern aptitude mixed with GS practice."
+            },
+            {
+              "title": "Fast Track Objective Arithmetic",
+              "author": "Rajesh Verma",
+              "publisher": "Arihant",
+              "role": "strong-alt"
+            }
+          ]
+        },
+        {
+          "id": "mains",
+          "title": "Mains & interview",
+          "books": [
+            {
+              "title": "TNPSC Group 1 Mains — General Studies (question bank)",
+              "author": "Arihant Experts",
+              "publisher": "Arihant",
+              "role": "essential",
+              "notes": "Descriptive practice + past-style model answers."
+            },
+            {
+              "title": "Unit 6 — Tamil Nadu History, Culture & Heritage (dedicated volume)",
+              "author": "Asan Publications editorial",
+              "publisher": "Asan Publications",
+              "role": "strong-alt",
+              "notes": "Popular TN-focused compilation aligned to recent Group 1 unit splits."
+            },
+            {
+              "title": "Thirukkural & Tamil heritage (Tamil / bilingual notes)",
+              "author": "Various (state board Tamil + specialist commentaries)",
+              "publisher": "Samacheer + academic editions",
+              "role": "essential",
+              "notes": "Unit VI and interview quotes; pair with AIM TN Thirukkural playlist on the video page."
+            }
+          ]
+        },
+        {
+          "id": "current",
+          "title": "Current affairs & magazines",
+          "books": [
+            {
+              "title": "The Hindu / The Indian Express (daily)",
+              "author": "Newspapers",
+              "publisher": "Press",
+              "role": "essential",
+              "notes": "National and policy depth for mains."
+            },
+            {
+              "title": "Dinamani / Dinamalar (Tamil dailies)",
+              "author": "Tamil press",
+              "publisher": "Press",
+              "role": "essential",
+              "notes": "TN government orders, local schemes, and regional news."
+            },
+            {
+              "title": "Pothu Arivu Ulagam / competitive monthlies",
+              "author": "Tamil magazine houses",
+              "publisher": "Various",
+              "role": "strong-alt",
+              "notes": "Tamil-medium CA compendiums widely used in district libraries."
+            },
+            {
+              "title": "Sura TNPSC Monthly Current Affairs",
+              "author": "Sura editorial",
+              "publisher": "Sura Books",
+              "role": "revision"
+            },
+            {
+              "title": "Yojana / Kurukshetra (select issues)",
+              "author": "Government of India",
+              "publisher": "Publications Division",
+              "role": "mains-depth"
+            }
+          ]
+        }
+      ]
+    },
+    "group2": {
+      "label": "Group 2 & 2A",
+      "standard": "Degree prelims · Mains / CBT for 2A",
+      "categories": [
+        {
+          "id": "foundation",
+          "title": "Foundation",
+          "books": [
+            {
+              "title": "Samacheer Kalvi (Classes 6–12, GS subjects)",
+              "author": "TN SCERT",
+              "publisher": "Samacheer",
+              "role": "essential",
+              "localHref": "tn_scert_index.html"
+            },
+            {
+              "title": "NCERT (Classes 6–10 must; 11–12 selected)",
+              "author": "NCERT",
+              "publisher": "NCERT",
+              "role": "essential",
+              "localHref": "ncert_index.html"
+            },
+            {
+              "title": "TNPSC Group 2 Study Material (combined)",
+              "author": "Sura College of Competition",
+              "publisher": "Sura Books",
+              "role": "revision",
+              "notes": "Single-volume road map after textbooks — use for MCQ drill, not first reading."
+            },
+            {
+              "title": "Vettri / RBD Group 2 guides",
+              "author": "Competitive editorial boards",
+              "publisher": "Vettri Publications / RBD",
+              "role": "strong-alt",
+              "notes": "Alternate all-in-one guides if Sura is out of stock locally."
+            }
+          ]
+        },
+        {
+          "id": "language",
+          "title": "Part A — General Tamil or English",
+          "books": [
+            {
+              "title": "Samacheer Tamil (SSLC grammar & literature portions)",
+              "author": "TN State Board",
+              "publisher": "Samacheer",
+              "role": "essential",
+              "localHref": "tn_scert_index.html"
+            },
+            {
+              "title": "Objective General English",
+              "author": "S.P. Bakshi",
+              "publisher": "Arihant",
+              "role": "essential",
+              "notes": "For candidates choosing General English in Part A."
+            },
+            {
+              "title": "Sura TNPSC Tamil (Q&A)",
+              "author": "Sura editorial",
+              "publisher": "Sura Books",
+              "role": "strong-alt"
+            },
+            {
+              "title": "Nila Publications — TNPSC Tamil",
+              "author": "Nila editorial",
+              "publisher": "Nila Publications",
+              "role": "strong-alt",
+              "notes": "Common Tamil-medium alternative in mofussil bookshops."
+            }
+          ]
+        },
+        {
+          "id": "gs",
+          "title": "General studies (prelims & mains)",
+          "books": [
+            {
+              "title": "Indian Polity",
+              "author": "M. Laxmikanth",
+              "publisher": "McGraw Hill",
+              "role": "essential",
+              "notes": "Read core chapters for Group 2 weight; full book for interview posts."
+            },
+            {
+              "title": "A Brief History of Modern India",
+              "author": "Rajiv Ahir",
+              "publisher": "Spectrum",
+              "role": "essential"
+            },
+            {
+              "title": "Indian Economy",
+              "author": "Ramesh Singh",
+              "publisher": "McGraw Hill",
+              "role": "essential",
+              "notes": "Focus on planning, banking, poverty, and TN welfare chapters."
+            },
+            {
+              "title": "Lucent's General Knowledge",
+              "author": "Lucent",
+              "publisher": "Lucent Publications",
+              "role": "revision"
+            },
+            {
+              "title": "Know Your State — Tamil Nadu",
+              "author": "Arihant Experts",
+              "publisher": "Arihant",
+              "role": "revision"
+            }
+          ]
+        },
+        {
+          "id": "aptitude",
+          "title": "Aptitude & reasoning",
+          "books": [
+            {
+              "title": "Quantitative Aptitude + Reasoning",
+              "author": "R.S. Aggarwal",
+              "publisher": "S. Chand",
+              "role": "essential"
+            },
+            {
+              "title": "A New Approach to Reasoning",
+              "author": "B.S. Sijwali & Indu Sijwali",
+              "publisher": "Arihant",
+              "role": "strong-alt"
+            }
+          ]
+        },
+        {
+          "id": "mains2a",
+          "title": "Group II mains & IIA CBT",
+          "books": [
+            {
+              "title": "Group 2 Mains — descriptive GS material",
+              "author": "Sura / V.V.K. Subburaj",
+              "publisher": "Sura Books",
+              "role": "essential",
+              "notes": "Answer writing frameworks for 300-mark GS paper."
+            },
+            {
+              "title": "Group 2A CBT — GS + reasoning mixed banks",
+              "author": "Coaching compilations",
+              "publisher": "Sura / local institutes",
+              "role": "revision",
+              "notes": "Practice on computer-based timing after Samacheer + Laxmikanth base."
+            }
+          ]
+        },
+        {
+          "id": "current",
+          "title": "Current affairs",
+          "books": [
+            {
+              "title": "Dinamani + The Hindu",
+              "author": "Dailies",
+              "publisher": "Press",
+              "role": "essential"
+            },
+            {
+              "title": "Sura monthly CA compilation",
+              "author": "Sura",
+              "publisher": "Sura Books",
+              "role": "revision"
+            }
+          ]
+        }
+      ]
+    },
+    "group3": {
+      "label": "Group 3",
+      "standard": "HSC / +2 GS · single OMR paper",
+      "categories": [
+        {
+          "id": "foundation",
+          "title": "Foundation (+2 standard)",
+          "books": [
+            {
+              "title": "Samacheer Kalvi — Classes 11 & 12 (all GS subjects)",
+              "author": "TN State Board",
+              "publisher": "Samacheer",
+              "role": "essential",
+              "notes": "CCSE-III GS is anchored at +2 board depth.",
+              "localHref": "tn_scert_index.html"
+            },
+            {
+              "title": "Samacheer Kalvi — Classes 6–10 (revision pass)",
+              "author": "TN State Board",
+              "publisher": "Samacheer",
+              "role": "strong-alt",
+              "localHref": "tn_scert_index.html"
+            },
+            {
+              "title": "TNPSC Group 3 / CCSE-III combined guides",
+              "author": "Sura / Vettri editorial",
+              "publisher": "Sura Books / Vettri",
+              "role": "revision"
+            }
+          ]
+        },
+        {
+          "id": "tamil",
+          "title": "Part A — Tamil eligibility",
+          "books": [
+            {
+              "title": "Samacheer Tamil (Classes 10–12 grammar & literature)",
+              "author": "TN State Board",
+              "publisher": "Samacheer",
+              "role": "essential",
+              "localHref": "tn_scert_index.html"
+            },
+            {
+              "title": "Sura / Nila TNPSC Tamil objective",
+              "author": "Various",
+              "publisher": "Sura / Nila",
+              "role": "revision"
+            }
+          ]
+        },
+        {
+          "id": "gs",
+          "title": "Part B — General studies",
+          "books": [
+            {
+              "title": "Lucent's General Knowledge",
+              "author": "Lucent",
+              "publisher": "Lucent Publications",
+              "role": "revision",
+              "notes": "Quick facts after board books."
+            },
+            {
+              "title": "Indian Polity (selected chapters)",
+              "author": "M. Laxmikanth",
+              "publisher": "McGraw Hill",
+              "role": "strong-alt",
+              "notes": "Constitution, rights, Parliament — not the full 80+ chapters unless time allows."
+            },
+            {
+              "title": "State board Political Science & Economics (11–12)",
+              "author": "TN SCERT",
+              "publisher": "Samacheer",
+              "role": "essential",
+              "localHref": "tn_scert_index.html"
+            }
+          ]
+        },
+        {
+          "id": "aptitude",
+          "title": "Part C — Aptitude",
+          "books": [
+            {
+              "title": "Fast Track Objective Arithmetic",
+              "author": "Rajesh Verma",
+              "publisher": "Arihant",
+              "role": "essential"
+            },
+            {
+              "title": "Verbal & Non-Verbal Reasoning (selected topics)",
+              "author": "R.S. Aggarwal",
+              "publisher": "S. Chand",
+              "role": "essential"
+            }
+          ]
+        },
+        {
+          "id": "current",
+          "title": "Current affairs",
+          "books": [
+            {
+              "title": "Tamil competitive monthlies + Dinamani",
+              "author": "Various",
+              "publisher": "Magazines / press",
+              "role": "essential"
+            },
+            {
+              "title": "Retro revision / CA digests (YouTube + notes)",
+              "author": "AIM TN playlists",
+              "publisher": "Online",
+              "role": "strong-alt",
+              "notes": "Pair with tnpsc_videos.html — not a book, but common supplementary."
+            }
+          ]
+        }
+      ]
+    },
+    "group4": {
+      "label": "Group 4",
+      "standard": "SSLC · Tamil eligibility-cum-scoring + GS",
+      "categories": [
+        {
+          "id": "foundation",
+          "title": "Foundation (SSLC)",
+          "books": [
+            {
+              "title": "Samacheer Kalvi — Social Science & Science (Classes 6–10)",
+              "author": "TN State Board",
+              "publisher": "Samacheer",
+              "role": "essential",
+              "notes": "Core for ~70% of GS-style questions at SSLC standard.",
+              "localHref": "tn_scert_index.html"
+            },
+            {
+              "title": "Samacheer Tamil (Classes 6–10) + SSLC Tamil grammar",
+              "author": "TN State Board",
+              "publisher": "Samacheer",
+              "role": "essential",
+              "notes": "Part A Tamil eligibility-cum-scoring — not interchangeable with English except eligible PwBD cases.",
+              "localHref": "tn_scert_index.html"
+            },
+            {
+              "title": "TNPSC Group 4 / VAO study material",
+              "author": "Sura College of Competition",
+              "publisher": "Sura Books",
+              "role": "revision",
+              "notes": "MCQ banks and chapter summaries after textbooks."
+            },
+            {
+              "title": "Vikatan Thadagam / competitive digests (Group 4 specials)",
+              "author": "Vikatan editorial",
+              "publisher": "Vikatan",
+              "role": "strong-alt",
+              "notes": "Periodic CCSE-IV capsules — verify against latest notification."
+            },
+            {
+              "title": "RBD / Vettri Group 4 guides",
+              "author": "Competitive boards",
+              "publisher": "RBD / Vettri",
+              "role": "strong-alt"
+            }
+          ]
+        },
+        {
+          "id": "tamil",
+          "title": "Part A — Tamil (scoring)",
+          "books": [
+            {
+              "title": "Sura TNPSC Tamil (SSLC)",
+              "author": "Sura editorial",
+              "publisher": "Sura Books",
+              "role": "revision"
+            },
+            {
+              "title": "பொதுத்தமிழ் / தமிழ் இலக்கணம் competitive titles",
+              "author": "Nila / local publishers",
+              "publisher": "Nila / Sakthi",
+              "role": "strong-alt"
+            },
+            {
+              "title": "Thirukkural & Tamil scholars (Group 4 units)",
+              "author": "Samacheer + specialist handouts",
+              "publisher": "Samacheer / coaching notes",
+              "role": "essential",
+              "notes": "Heritage unit overlaps with AIM TN Group 4 Tamil playlists."
+            }
+          ]
+        },
+        {
+          "id": "gs",
+          "title": "Parts B & C — GS & aptitude",
+          "books": [
+            {
+              "title": "Lucent's General Science",
+              "author": "Lucent",
+              "publisher": "Lucent Publications",
+              "role": "revision"
+            },
+            {
+              "title": "Lucent's General Knowledge",
+              "author": "Lucent",
+              "publisher": "Lucent Publications",
+              "role": "revision"
+            },
+            {
+              "title": "Indian Polity (Parts I–III only)",
+              "author": "M. Laxmikanth",
+              "publisher": "McGraw Hill",
+              "role": "strong-alt",
+              "notes": "Constitution basics at Group 4 weight — not the entire book."
+            },
+            {
+              "title": "Quantitative Aptitude + Basic reasoning",
+              "author": "R.S. Aggarwal",
+              "publisher": "S. Chand",
+              "role": "essential",
+              "notes": "25-question aptitude block — practice SSLC-level speed."
+            }
+          ]
+        },
+        {
+          "id": "current",
+          "title": "Current affairs (Group 4)",
+          "books": [
+            {
+              "title": "Current Events | TNPSC Group 4 (playlist-aligned reading list)",
+              "author": "Dinamalar / Dinamani + Sura CA",
+              "publisher": "Press + Sura",
+              "role": "essential"
+            },
+            {
+              "title": "Pothu Arivu Ulagam",
+              "author": "Magazine editorial",
+              "publisher": "Tamil monthly",
+              "role": "strong-alt"
+            }
+          ]
+        },
+        {
+          "id": "pwbd",
+          "title": "PwBD — General English Part A only (if exempted)",
+          "books": [
+            {
+              "title": "Objective General English",
+              "author": "S.P. Bakshi",
+              "publisher": "Arihant",
+              "role": "essential",
+              "notes": "Only for candidates granted English Part A per notification — not for regular Tamil Part A."
+            },
+            {
+              "title": "SSLC English Samacheer textbook",
+              "author": "TN State Board",
+              "publisher": "Samacheer",
+              "role": "essential",
+              "localHref": "tn_scert_index.html"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
