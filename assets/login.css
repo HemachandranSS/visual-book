@@ -1,7 +1,13 @@
 /* Login Overlay Styles */
-html.locked {
+html.locked,
+html.auth-restoring {
     background: #1a2e3b;
     /* Prevent flashes of bright backgrounds */
+}
+
+/* Signed-in navigation: restore session without flashing the sign-in form */
+html.auth-restoring #loginOverlay {
+    display: none !important;
 }
 
 /* Hide everything in body except the overlay when locked */

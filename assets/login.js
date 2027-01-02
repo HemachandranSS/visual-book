@@ -1,7 +1,33 @@
-document.documentElement.classList.add('locked');
-
 const FIREBASE_SDK_VERSION = '10.14.1';
 const PENDING_PROFILE_KEY = 'pendingUserProfile_v1';
+const AUTH_SESSION_KEY = 'visualBookAuthSession_v1';
+
+function hasAuthSessionHint() {
+    try {
+        return localStorage.getItem(AUTH_SESSION_KEY) === '1';
+    } catch {
+        return false;
+    }
+}
+
+function setAuthSessionHint(active) {
+    try {
+        if (active) localStorage.setItem(AUTH_SESSION_KEY, '1');
+        else localStorage.removeItem(AUTH_SESSION_KEY);
+    } catch {
+        /* ignore */
+    }
+}
+
+function applyInitialAuthShell() {
+    if (hasAuthSessionHint()) {
+        document.documentElement.classList.add('auth-restoring');
+    } else {
+        document.documentElement.classList.add('locked');
+    }
+}
+
+applyInitialAuthShell();
 
 const firebaseScriptUrls = [
     `https://www.gstatic.com/firebasejs/${FIREBASE_SDK_VERSION}/firebase-app-compat.js`,
@@ -274,11 +300,14 @@ function hideAuthNav() {
 function unlockUi(overlay, signOutBtn) {
     if (overlay) overlay.classList.add('hidden');
     document.documentElement.classList.remove('locked');
+    document.documentElement.classList.remove('auth-restoring');
     if (signOutBtn) signOutBtn.hidden = false;
+    setAuthSessionHint(true);
     ensureAuthNav();
 }
 
 function lockUi(overlay, signOutBtn) {
+    document.documentElement.classList.remove('auth-restoring');
     document.documentElement.classList.add('locked');
     if (overlay) overlay.classList.remove('hidden');
     if (signOutBtn) signOutBtn.hidden = true;
@@ -395,6 +424,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const overlay = document.getElementById('loginOverlay');
+    if (overlay && hasAuthSessionHint()) {
+        overlay.classList.add('hidden');
+    }
     const panelSignIn = document.getElementById('authPanelSignIn');
     const panelSignUp = document.getElementById('authPanelSignUp');
     const panelProfile = document.getElementById('authPanelProfile');
@@ -547,6 +579,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         auth.onAuthStateChanged(async (user) => {
             if (!user) {
+                setAuthSessionHint(false);
                 currentProfile = null;
                 profileCompletionUser = null;
                 window.__visualBookAuthProfile = null;
@@ -554,6 +587,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 showAuthPanel('signin');
                 return;
             }
+            setAuthSessionHint(true);
+            if (overlay) overlay.classList.add('hidden');
+            document.documentElement.classList.remove('locked');
+            document.documentElement.classList.add('auth-restoring');
             try {
                 await handleAuthedUser(user);
             } catch (e) {
@@ -698,9 +735,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (signOutBtn) {
             signOutBtn.addEventListener('click', () => auth.signOut());
         }
-        setTimeout(() => signInEmailInput.focus(), 50);
-
-        showAuthPanel('signin');
+        if (!hasAuthSessionHint()) {
+            showAuthPanel('signin');
+            if (signInEmailInput) setTimeout(() => signInEmailInput.focus(), 50);
+        }
     }
 
     initFirebase().catch((err) => {
