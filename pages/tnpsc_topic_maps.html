@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNPSC Topic Maps</title>
+    <link rel="stylesheet" href="../assets/index.css">
+    <link rel="stylesheet" href="../assets/login.css" />
+    <link rel="stylesheet" href="../assets/tnpsc_syllabus.css" />
+    <script src="../assets/firebase-config.js"></script>
+    <script src="../assets/login.js"></script>
+</head>
+
+<body>
+    <main class="shell">
+        <a class="back-link" href="tnpsc_syllabus.html">← TNPSC Syllabus</a>
+        <section class="hero">
+            <div>
+                <h1>TNPSC topic maps</h1>
+                <p class="lede">Collapsible syllabus trees for each group — same idea as the UPSC GS maps. Pick a group, then a paper or stage, and filter by keyword.</p>
+            </div>
+        </section>
+
+        <nav class="syllabus-nav" aria-label="TNPSC groups">
+            <button type="button" class="is-on" data-group="group1">Group 1</button>
+            <button type="button" data-group="group2">Group 2 / 2A</button>
+            <button type="button" data-group="group3">Group 3</button>
+            <button type="button" data-group="group4">Group 4</button>
+            <a href="upsc_gs_maps.html">UPSC GS maps</a>
+            <a href="tnpsc_videos.html">Videos</a>
+        </nav>
+
+        <div class="tree-switcher" data-tnpsc-tree-switch></div>
+        <div data-tnpsc-tree-root></div>
+
+        <div class="footer">Trees follow TNPSC annexures; confirm against your notification PDF.</div>
+    </main>
+
+    <script src="../assets/tnpsc_trees_data.js"></script>
+    <script src="../assets/tnpsc_tree_render.js"></script>
+    <script>
+        (function () {
+            var groupKey = "group1";
+            var root = document.querySelector("[data-tnpsc-tree-root]");
+            var nav = document.querySelector(".syllabus-nav");
+
+            function loadGroup(key) {
+                groupKey = key;
+                var switcher = document.querySelector("[data-tnpsc-tree-switch]");
+                var data = window.TNPSC_SYLLABUS_TREES[key];
+                if (!switcher || !data) return;
+                switcher.setAttribute("data-tnpsc-group", key);
+                switcher.innerHTML = data.blocks
+                    .map(function (b, i) {
+                        return (
+                            '<button type="button" class="' +
+                            (i === 0 ? "is-on " : "") +
+                            '" data-block="' +
+                            b.id +
+                            '">' +
+                            b.label +
+                            "</button>"
+                        );
+                    })
+                    .join("");
+                if (!switcher.dataset.bound) {
+                    switcher.dataset.bound = "1";
+                    switcher.addEventListener("click", function (e) {
+                        var btn = e.target.closest("button[data-block]");
+                        if (!btn) return;
+                        var bar = e.currentTarget;
+                        var gk = bar.getAttribute("data-tnpsc-group");
+                        bar.querySelectorAll("button").forEach(function (b) {
+                            b.classList.toggle("is-on", b === btn);
+                        });
+                        window.renderTnpscBreakdown(root, gk, btn.dataset.block);
+                    });
+                }
+                window.renderTnpscBreakdown(root, key, data.blocks[0].id);
+            }
+
+            nav.addEventListener("click", function (e) {
+                var btn = e.target.closest("button[data-group]");
+                if (!btn) return;
+                nav.querySelectorAll("button[data-group]").forEach(function (b) {
+                    b.classList.toggle("is-on", b === btn);
+                });
+                loadGroup(btn.dataset.group);
+            });
+
+            loadGroup("group1");
+        })();
+    </script>
+    <style>
+        .syllabus-nav button {
+            font: inherit;
+            color: var(--muted);
+            background: transparent;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .syllabus-nav button.is-on {
+            color: var(--text);
+            background: linear-gradient(90deg, rgba(251, 191, 36, 0.22), rgba(251, 113, 133, 0.18));
+            border: 1px solid rgba(251, 191, 36, 0.45);
+        }
+    </style>
+</body>
+
+</html>

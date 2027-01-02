@@ -1,0 +1,48 @@
+{
+  "updated": "2026-01-02",
+  "source": "https://www.tnpsc.gov.in",
+  "documents": [
+    {
+      "id": "group1-2026",
+      "group": "Group 1",
+      "label": "Notification & syllabus (English, 2026)",
+      "file": "TNPSC_Group1_Notification_2026_English.pdf",
+      "sourceUrl": "https://tnpsc.gov.in/document/english/Group%20I%20Notification%202026_E.pdf"
+    },
+    {
+      "id": "group2-2025",
+      "group": "Group 2 / 2A",
+      "label": "Notification (English, 2025)",
+      "file": "GRP2_11_2025_ENGLISH.pdf",
+      "sourceUrl": "https://tnpsc.gov.in/Document/english/GRP2_11_2025_ENGLISH.pdf"
+    },
+    {
+      "id": "group2-scheme",
+      "group": "Group 2 / 2A",
+      "label": "Revised scheme & syllabus PDF",
+      "file": "G2_Revised_Scheme_Syllabus.pdf",
+      "sourceUrl": "https://www.tnpsc.gov.in/static_pdf/syllabus/G2_Revised_Scheme_Syllabus.pdf"
+    },
+    {
+      "id": "group3-2022",
+      "group": "Group 3",
+      "label": "Notification & syllabus (English, CCSE-III 2022)",
+      "file": "TNPSC_Group3_Notification_2022_English.pdf",
+      "sourceUrl": "https://tnpsc.gov.in/Document/english/26_2022_CCSE_III_Notfn_Eng.pdf"
+    },
+    {
+      "id": "group4-2026",
+      "group": "Group 4",
+      "label": "Notification (English, 2026)",
+      "file": "TNPSC_Group4_Notification_2026_English.pdf",
+      "sourceUrl": "https://www.tnpsc.gov.in/document/english/group_english.pdf"
+    },
+    {
+      "id": "group4-syllabus",
+      "group": "Group 4",
+      "label": "Syllabus annexure (English)",
+      "file": "TNPSC_Group4_Syllabus_Annexure_English.pdf",
+      "sourceUrl": "https://tnpsc.gov.in/Document/english/Grp%20IV%20English.pdf"
+    }
+  ]
+}

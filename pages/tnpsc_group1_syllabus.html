@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNPSC Group 1 Syllabus</title>
+    <link rel="stylesheet" href="../assets/index.css">
+    <link rel="stylesheet" href="../assets/login.css" />
+    <link rel="stylesheet" href="../assets/tnpsc_syllabus.css" />
+    <script src="../assets/firebase-config.js"></script>
+    <script src="../assets/login.js"></script>
+</head>
+
+<body>
+    <main class="shell">
+        <a class="back-link" href="tnpsc_syllabus.html">← TNPSC Syllabus</a>
+        <section class="hero">
+            <div>
+                <h1>Group 1 syllabus</h1>
+                <p class="lede">Combined Civil Services Examination-I — prelims screen, mains decides merit, interview 100 marks. Based on the 2026 notification cycle.</p>
+            </div>
+        </section>
+
+        <nav class="syllabus-nav" aria-label="Group 1 sections">
+            <a href="#pattern">Pattern</a>
+            <a href="#prelims">Prelims</a>
+            <a href="#mains">Mains</a>
+            <a href="#syllabus-tree">Topic tree</a>
+            <a href="tnpsc_topic_maps.html">All groups map</a>
+            <a href="tnpsc_group1_pyq_index.html">Previous questions</a>
+            <a href="tnpsc_videos.html">Videos</a>
+            <a href="single_pdf_viewer.html?pdf=../assets/tnpsc/TNPSC_Group1_Notification_2026_English.pdf">PDF (local)</a>
+            <a class="official-link" href="https://tnpsc.gov.in/document/english/Group%20I%20Notification%202026_E.pdf" target="_blank" rel="noopener noreferrer">tnpsc.gov.in</a>
+        </nav>
+
+        <section id="pattern" class="stage-row">
+            <article class="stage">
+                <p class="stage-kicker">Stage 1</p>
+                <h2>Prelims</h2>
+                <p>One OMR paper: 175 GS (degree) + 25 aptitude (SSLC). 300 marks, 3 hours. Cut-off varies by community.</p>
+            </article>
+            <article class="stage">
+                <p class="stage-kicker">Stage 2</p>
+                <h2>Mains</h2>
+                <p>Tamil eligibility (100) + GS I, II, III (250 each). Descriptive. Minimum qualifying marks on Tamil and each GS paper.</p>
+            </article>
+            <article class="stage">
+                <p class="stage-kicker">Stage 3</p>
+                <h2>Interview</h2>
+                <p>100 marks. Final merit uses Mains GS papers II–IV and interview (850 total in scheme).</p>
+            </article>
+        </section>
+
+        <section id="prelims" class="section">
+            <p class="note">Prelims GS (six units) and aptitude are expanded in the <a href="#syllabus-tree">syllabus topic tree</a> — open <strong>Prelims</strong> in the tree switcher.</p>
+        </section>
+
+        <section id="mains" class="section">
+            <div class="section-head">
+                <h2 class="section-title">Mains papers</h2>
+            </div>
+            <div class="switcher" data-switch="g1mains">
+                <button type="button" class="is-on" data-target="g1-gs1">GS I</button>
+                <button type="button" data-target="g1-gs2">GS II</button>
+                <button type="button" data-target="g1-gs3">GS III</button>
+            </div>
+            <article id="g1-gs1" class="sheet is-on panel">
+                <h3>General Studies I — 250 marks</h3>
+                <ul>
+                    <li>Modern India &amp; culture; freedom struggle; TN role; post-1947 consolidation</li>
+                    <li>Social issues: population, education, health, women, sanitation, violence, minorities, human rights</li>
+                    <li>Ethics &amp; integrity: Indian and Thirukkural ethics; public administration probity, RTI, corruption</li>
+                </ul>
+            </article>
+            <article id="g1-gs2" class="sheet panel">
+                <h3>General Studies II — 250 marks</h3>
+                <ul>
+                    <li>Constitution, federalism, Union/State/Local govt, judiciary, civil services</li>
+                    <li>Parties, media, NGOs; vigilance, Lokpal, administrative reforms</li>
+                    <li>Foreign policy, defence, international bodies; S&amp;T, IT, agriculture biotech, health</li>
+                    <li>Tamil society, culture, Dravidian movements, diaspora (unit may be answered in Tamil or English)</li>
+                </ul>
+            </article>
+            <article id="g1-gs3" class="sheet panel">
+                <h3>General Studies III — 250 marks</h3>
+                <ul>
+                    <li>Geography of India &amp; TN; GIS/RS; maps</li>
+                    <li>Environment, biodiversity, pollution, climate, disasters, SDGs</li>
+                    <li>Indian &amp; TN economy: agriculture, industry, banking, GST, poverty, globalisation, IMF/World Bank/BRICS</li>
+                </ul>
+            </article>
+            <p class="note">Paper I is <strong>Tamil Eligibility Test</strong> (SSLC, descriptive, Tamil only) — qualify before GS papers count. Mains unit trees: use <strong>Mains GS I–III</strong> in the topic tree below.</p>
+        </section>
+
+        <section id="syllabus-tree" class="section">
+            <div class="section-head">
+                <h2 class="section-title">Syllabus topic tree</h2>
+            </div>
+            <div class="tree-switcher" data-tnpsc-tree-switch></div>
+            <div data-tnpsc-tree-root></div>
+        </section>
+
+        <div class="footer"><a href="single_pdf_viewer.html?pdf=../assets/tnpsc/TNPSC_Group1_Notification_2026_English.pdf">2026 notification PDF</a> · <a href="tnpsc_topic_maps.html">Topic maps</a> · <a href="tnpsc_videos.html">Videos</a></div>
+    </main>
+    <script src="../assets/tnpsc_trees_data.js"></script>
+    <script src="../assets/tnpsc_tree_render.js"></script>
+    <script src="../assets/tnpsc_syllabus.js"></script>
+    <script>window.mountTnpscGroupTrees("group1");</script>
+</body>
+
+</html>

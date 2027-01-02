@@ -1,0 +1,484 @@
+{
+  "channel": {
+    "name": "AIM TN",
+    "handle": "@aimtn",
+    "home": "https://www.youtube.com/@aimtn",
+    "videos": "https://www.youtube.com/@aimtn/videos",
+    "playlists": "https://www.youtube.com/@aimtn/playlists"
+  },
+  "syllabusUnits": {
+    "g1-u1": "Unit I — General Science",
+    "g1-u2": "Unit II — Geography of India",
+    "g1-u3": "Unit III — History, culture & national movement",
+    "g1-u4": "Unit IV — Indian Polity",
+    "g1-u5": "Unit V — Economy & TN development",
+    "g1-u6": "Unit VI — TN history, culture & movements",
+    "g1-apt": "Aptitude & mental ability",
+    "g1-ca": "Current affairs (all units)",
+    "g2-lang": "Part A — General Tamil / English",
+    "g2-gs": "Part B — General Studies",
+    "g2-apt": "Part C — Aptitude",
+    "g2-mains": "Group 2 mains (descriptive GS)",
+    "g2a-mains": "Group 2A mains (CBT GS + reasoning)",
+    "g3-tamil": "Part A — Tamil eligibility",
+    "g3-gs": "Part B — GS (+2 standard)",
+    "g3-apt": "Part C — Aptitude",
+    "g4-tamil": "Part A — Tamil eligibility-cum-scoring",
+    "g4-gs": "Parts B & C — GS & aptitude (SSLC)",
+    "g4-ca": "Current affairs (Group 4)",
+    "strategy": "Exam strategy & motivation"
+  },
+  "items": [
+    {
+      "id": "PLbzZaesUcQfu23pmHJilgZd_hYFiEhXEY",
+      "title": "Retro Revision",
+      "count": 86,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfu23pmHJilgZd_hYFiEhXEY",
+      "groups": [
+        "group1",
+        "group2",
+        "group3"
+      ],
+      "units": [
+        "g1-ca",
+        "g2-gs",
+        "g3-gs"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfu6TlT8tLWOqHzEVeieg4P2",
+      "title": "🗓️ Daily Crunch - Crisp content in 5 mins",
+      "count": 75,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfu6TlT8tLWOqHzEVeieg4P2",
+      "groups": [
+        "group1",
+        "group2",
+        "group3",
+        "group4"
+      ],
+      "units": [
+        "g1-ca",
+        "g4-ca"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfsYXV3eW6Xd-AyPWkpr_vhS",
+      "title": "⏱️ 1 minute Concept ⏱️",
+      "count": 66,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfsYXV3eW6Xd-AyPWkpr_vhS",
+      "groups": [
+        "group1",
+        "group2",
+        "group3",
+        "group4"
+      ],
+      "units": [
+        "g1-apt",
+        "g2-apt",
+        "g3-apt",
+        "g4-gs"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfuBkViGwqToU-LT-72Eh5PE",
+      "title": "History & Culture of India | TNPSC Group 1 Prelims",
+      "count": 22,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfuBkViGwqToU-LT-72Eh5PE",
+      "groups": [
+        "group1"
+      ],
+      "units": [
+        "g1-u3",
+        "g1-u6"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfukkGy1E8jWXDvJyR8Xa1BU",
+      "title": "Indian Polity | TNPSC Group 1 Prelims",
+      "count": 22,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfukkGy1E8jWXDvJyR8Xa1BU",
+      "groups": [
+        "group1",
+        "group2",
+        "group3",
+        "group4"
+      ],
+      "units": [
+        "g1-u4"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQftYGmGVx_cgLv65P9aP8t_-",
+      "title": "Quick Recap Series (QR)",
+      "count": 22,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQftYGmGVx_cgLv65P9aP8t_-",
+      "groups": [
+        "group1",
+        "group2",
+        "group3"
+      ],
+      "units": [
+        "g1-ca",
+        "g2-gs",
+        "g3-gs"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQftBUNkIz5G9Qzb02OJuiUbE",
+      "title": "தமிழ் அறிஞர்கள் மற்றும் தமிழ் தொண்டுகள் - பொதுத்தமிழ் | TNPSC Group 4",
+      "count": 21,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQftBUNkIz5G9Qzb02OJuiUbE",
+      "groups": [
+        "group4"
+      ],
+      "units": [
+        "g4-gs",
+        "g4-tamil"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfub8W8o2IQ3iCnvkRySfuEI",
+      "title": "INM (Indian National Movement) | TNPSC Group 1 Prelims",
+      "count": 16,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfub8W8o2IQ3iCnvkRySfuEI",
+      "groups": [
+        "group1"
+      ],
+      "units": [
+        "g1-u3"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQftN2ong_-zi5kFNFXdeKCJi",
+      "title": "Current Events | TNPSC Group 4",
+      "count": 13,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQftN2ong_-zi5kFNFXdeKCJi",
+      "groups": [
+        "group1",
+        "group2",
+        "group3",
+        "group4"
+      ],
+      "units": [
+        "g1-ca",
+        "g4-ca"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfsD6f-784IknW3VKnYVEWcl",
+      "title": "Weekly Current Events",
+      "count": 13,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfsD6f-784IknW3VKnYVEWcl",
+      "groups": [
+        "group1",
+        "group2",
+        "group3",
+        "group4"
+      ],
+      "units": [
+        "g1-ca",
+        "g4-ca"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfvQMpZoZjvv84lTpy3J1unO",
+      "title": "Weekly Wrap-up | TNPSC Group 1",
+      "count": 11,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfvQMpZoZjvv84lTpy3J1unO",
+      "groups": [
+        "group1"
+      ],
+      "units": [
+        "g1-ca"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQftsqCCVyk8UBHmSYtDsKAkh",
+      "title": "Historical Talks",
+      "count": 8,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQftsqCCVyk8UBHmSYtDsKAkh",
+      "groups": [
+        "group1"
+      ],
+      "units": [
+        "g1-u3",
+        "g1-u6"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfsupwM-K3Yx_dYd0ErVzj9B",
+      "title": "TNPSC Group 2A Mains Announcement",
+      "count": 8,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfsupwM-K3Yx_dYd0ErVzj9B",
+      "groups": [
+        "group2"
+      ],
+      "units": [
+        "g2a-mains"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfvHWetPf-dL-KmmgRZHPGJ0",
+      "title": "திருக்குறள் | TNPSC Unit 8 Podcast | AIM TN",
+      "count": 7,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfvHWetPf-dL-KmmgRZHPGJ0",
+      "groups": [
+        "group1",
+        "group2",
+        "group3",
+        "group4"
+      ],
+      "units": [
+        "g1-u6"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfu7BVhQAvN1r3diRCE7FFo4",
+      "title": "Group 2 Mains Test",
+      "count": 5,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfu7BVhQAvN1r3diRCE7FFo4",
+      "groups": [
+        "group2"
+      ],
+      "units": [
+        "g2-mains"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQftjZey0Bqc2bW6VAULt-_Fd",
+      "title": "Mock Test | Group 4",
+      "count": 4,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQftjZey0Bqc2bW6VAULt-_Fd",
+      "groups": [
+        "group4"
+      ],
+      "units": [
+        "g4-ca",
+        "g4-gs"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfsmWYzZ8EtjoUT15VEuWlOe",
+      "title": "Psychology | TNPSC Group 1 Prelims",
+      "count": 4,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfsmWYzZ8EtjoUT15VEuWlOe",
+      "groups": [
+        "group1"
+      ],
+      "units": [
+        "g1-u1"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfsJ4-hu4dDH5YQaOChYGMdU",
+      "title": "Tamil Class | Mission 80 [2.0]",
+      "count": 4,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfsJ4-hu4dDH5YQaOChYGMdU",
+      "groups": [
+        "group2",
+        "group3",
+        "group4"
+      ],
+      "units": [
+        "g2-lang",
+        "g3-tamil",
+        "g4-tamil"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfs1Jisj30aI4sbbsQuFGUWm",
+      "title": "RTI",
+      "count": 3,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfs1Jisj30aI4sbbsQuFGUWm",
+      "groups": [
+        "group1",
+        "group2",
+        "group3",
+        "group4"
+      ],
+      "units": [
+        "g1-u4"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfu51n21ekpQFCCqsd6IJAc-",
+      "title": "Tamil Book Topics - 1",
+      "count": 3,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfu51n21ekpQFCCqsd6IJAc-",
+      "groups": [
+        "group2",
+        "group3",
+        "group4"
+      ],
+      "units": [
+        "g2-lang",
+        "g3-tamil",
+        "g4-tamil"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfs4mA_Lo8Q4mhI99uKdOQjz",
+      "title": "Group 1 Mock Interview",
+      "count": 2,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfs4mA_Lo8Q4mhI99uKdOQjz",
+      "groups": [
+        "group1"
+      ],
+      "units": [
+        "strategy"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfuOMiwP3gk8Y1UnOn_4ZfnU",
+      "title": "Group 2 Announcement",
+      "count": 2,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfuOMiwP3gk8Y1UnOn_4ZfnU",
+      "groups": [
+        "group2"
+      ],
+      "units": [
+        "strategy"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "PLbzZaesUcQfvUzm3Pwx4N5GfTG9cpnfKA",
+      "title": "TNPSC G2 Mock Test Series",
+      "count": 1,
+      "url": "https://www.youtube.com/playlist?list=PLbzZaesUcQfvUzm3Pwx4N5GfTG9cpnfKA",
+      "groups": [
+        "group2"
+      ],
+      "units": [
+        "g2-apt",
+        "g2-gs"
+      ],
+      "kind": "playlist"
+    },
+    {
+      "id": "search-g1-u1",
+      "title": "Search: MISSION 100 Biology Chemistry Physics Group 1",
+      "count": 0,
+      "url": "https://www.youtube.com/@aimtn/search?query=MISSION%20100%20Biology%20Chemistry%20Physics%20Group%201",
+      "groups": [
+        "group1"
+      ],
+      "units": [
+        "g1-u1"
+      ],
+      "kind": "search"
+    },
+    {
+      "id": "search-g1-u2",
+      "title": "Search: MISSION 100 Geography Group 1 Prelims",
+      "count": 0,
+      "url": "https://www.youtube.com/@aimtn/search?query=MISSION%20100%20Geography%20Group%201%20Prelims",
+      "groups": [
+        "group1"
+      ],
+      "units": [
+        "g1-u2"
+      ],
+      "kind": "search"
+    },
+    {
+      "id": "search-g1-u5",
+      "title": "Search: MISSION 100 Economy Group 1 Prelims",
+      "count": 0,
+      "url": "https://www.youtube.com/@aimtn/search?query=MISSION%20100%20Economy%20Group%201%20Prelims",
+      "groups": [
+        "group1"
+      ],
+      "units": [
+        "g1-u5"
+      ],
+      "kind": "search"
+    },
+    {
+      "id": "search-g1-u6",
+      "title": "Search: MISSION 100 Unit 8 Tamil Nadu Group 1",
+      "count": 0,
+      "url": "https://www.youtube.com/@aimtn/search?query=MISSION%20100%20Unit%208%20Tamil%20Nadu%20Group%201",
+      "groups": [
+        "group1"
+      ],
+      "units": [
+        "g1-u6"
+      ],
+      "kind": "search"
+    },
+    {
+      "id": "search-g1-apt",
+      "title": "Search: MISSION 100 Aptitude Group 1 Unit 10",
+      "count": 0,
+      "url": "https://www.youtube.com/@aimtn/search?query=MISSION%20100%20Aptitude%20Group%201%20Unit%2010",
+      "groups": [
+        "group1"
+      ],
+      "units": [
+        "g1-apt"
+      ],
+      "kind": "search"
+    },
+    {
+      "id": "search-g2-gs",
+      "title": "Search: TNPSC Group 2 Mission 100",
+      "count": 0,
+      "url": "https://www.youtube.com/@aimtn/search?query=TNPSC%20Group%202%20Mission%20100",
+      "groups": [
+        "group2"
+      ],
+      "units": [
+        "g2-gs"
+      ],
+      "kind": "search"
+    },
+    {
+      "id": "search-g3-gs",
+      "title": "Search: TNPSC Group 3 GS",
+      "count": 0,
+      "url": "https://www.youtube.com/@aimtn/search?query=TNPSC%20Group%203%20GS",
+      "groups": [
+        "group3"
+      ],
+      "units": [
+        "g3-gs"
+      ],
+      "kind": "search"
+    },
+    {
+      "id": "search-g4-gs",
+      "title": "Search: Mission 100 Group 4",
+      "count": 0,
+      "url": "https://www.youtube.com/@aimtn/search?query=Mission%20100%20Group%204",
+      "groups": [
+        "group4"
+      ],
+      "units": [
+        "g4-gs"
+      ],
+      "kind": "search"
+    }
+  ]
+}

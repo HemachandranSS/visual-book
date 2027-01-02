@@ -40,6 +40,7 @@ async function loadFirebaseSdk() {
 function inferPageSection() {
     const path = (window.location.pathname || '').toLowerCase();
     if (path.includes('philately-passport')) return 'philately';
+    if (path.includes('tnpsc')) return 'admin';
     if (path.includes('upsc')) return 'upsc';
     if (path.includes('visual_index')) return 'visual';
     // Textbook pages share Visual Books access, so no new Firestore section is needed.
@@ -107,6 +108,7 @@ function sectionForHubHref(href) {
     if (h.includes('visual_index')) return 'visual';
     if (h.includes('kalvi_index')) return 'kalvi';
     if (h.includes('miscellaneous')) return 'miscellaneous';
+    if (h.includes('tnpsc')) return 'admin';
     if (h.includes('upsc')) return 'upsc';
     if (h.includes('philately')) return 'philately';
     if (h.includes('user_profile')) return 'hub';

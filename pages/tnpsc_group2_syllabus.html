@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNPSC Group 2 &amp; 2A Syllabus</title>
+    <link rel="stylesheet" href="../assets/index.css">
+    <link rel="stylesheet" href="../assets/login.css" />
+    <link rel="stylesheet" href="../assets/tnpsc_syllabus.css" />
+    <script src="../assets/firebase-config.js"></script>
+    <script src="../assets/login.js"></script>
+</head>
+
+<body>
+    <main class="shell">
+        <a class="back-link" href="tnpsc_syllabus.html">← TNPSC Syllabus</a>
+        <section class="hero">
+            <div>
+                <h1>Group 2 &amp; 2A syllabus</h1>
+                <p class="lede">Combined Civil Services Examination-II — shared prelims; mains differs for interview posts (Group II) vs non-interview (Group IIA).</p>
+            </div>
+        </section>
+
+        <nav class="syllabus-nav" aria-label="Group 2 sections">
+            <a href="#prelims">Prelims</a>
+            <a href="#mains-2">Group II mains</a>
+            <a href="#group-2a">Group IIA</a>
+            <a href="#syllabus-tree">Topic tree</a>
+            <a href="tnpsc_topic_maps.html">All groups map</a>
+            <a href="tnpsc_group2_pyq_index.html">Previous questions</a>
+            <a href="tnpsc_videos.html">Videos</a>
+            <a href="single_pdf_viewer.html?pdf=../assets/tnpsc/GRP2_11_2025_ENGLISH.pdf">2025 PDF (local)</a>
+            <a href="single_pdf_viewer.html?pdf=../assets/tnpsc/G2_Revised_Scheme_Syllabus.pdf">Scheme PDF (local)</a>
+        </nav>
+
+        <section id="prelims" class="section">
+            <div class="section-head">
+                <h2 class="section-title">Prelims — single paper (200 Q, 300 marks)</h2>
+            </div>
+            <div class="pattern-grid">
+                <div class="panel">
+                    <h3>Part A · Language (100 Q)</h3>
+                    <p class="note">General Tamil <em>or</em> General English (SSLC). Grammar, vocabulary, comprehension, translation, literary works from school texts.</p>
+                </div>
+                <div class="panel">
+                    <h3>Part B · General Studies (75 Q, degree)</h3>
+                    <p class="note">Same six-unit block as Group 1 prelims at shorter weight: science, India geography, India history, polity, economy &amp; TN admin, TN heritage &amp; movements.</p>
+                </div>
+                <div class="panel">
+                    <h3>Part C · Aptitude (25 Q, SSLC)</h3>
+                    <p class="note">Arithmetic + logical reasoning (shared aptitude list on hub).</p>
+                </div>
+            </div>
+            <p class="note">Minimum qualifying marks on the full paper (commonly 90/300 for all communities in recent notifications).</p>
+        </section>
+
+        <section id="mains-2" class="section">
+            <div class="section-head">
+                <h2 class="section-title">Group II — mains (interview posts)</h2>
+            </div>
+            <div class="panel">
+                <table>
+                    <tr><th>Paper I</th><td>Tamil Eligibility Test — 100 marks, descriptive, 40% minimum</td></tr>
+                    <tr><th>Paper II</th><td>General Studies — 300 marks, descriptive, degree standard</td></tr>
+                </table>
+                <p class="note" style="margin-top:12px">GS paper units (condensed): modern TN/India history; TN culture &amp; heritage; social issues in India &amp; TN; science &amp; technology; constitution &amp; governance with TN focus; geography, environment &amp; disasters; Indian &amp; TN economy. Answers mix 100-word and 200-word limits by unit — see official booklet for question counts per unit.</p>
+            </div>
+        </section>
+
+        <section id="group-2a" class="section">
+            <div class="section-head">
+                <h2 class="section-title">Group IIA — mains (non-interview)</h2>
+            </div>
+            <div class="panel">
+                <table>
+                    <tr><th>Paper I</th><td>Tamil Eligibility Test — same as Group II</td></tr>
+                    <tr><th>Paper II</th><td>CBT: General Studies (150 Q) + General Intelligence &amp; Reasoning (50 Q) — 300 marks</td></tr>
+                </table>
+                <p class="note" style="margin-top:12px">Objective syllabus: <strong>Group IIA Mains</strong> block in the <a href="#syllabus-tree">topic tree</a>.</p>
+            </div>
+        </section>
+
+        <section id="syllabus-tree" class="section">
+            <div class="section-head">
+                <h2 class="section-title">Syllabus topic tree</h2>
+            </div>
+            <div class="tree-switcher" data-tnpsc-tree-switch></div>
+            <div data-tnpsc-tree-root></div>
+        </section>
+
+        <div class="footer"><a href="tnpsc_topic_maps.html">Topic maps</a> · <a href="tnpsc_videos.html">Video channels</a></div>
+    </main>
+    <script src="../assets/tnpsc_trees_data.js"></script>
+    <script src="../assets/tnpsc_tree_render.js"></script>
+    <script src="../assets/tnpsc_syllabus.js"></script>
+    <script>window.mountTnpscGroupTrees("group2");</script>
+</body>
+
+</html>
